@@ -1,0 +1,10 @@
+; Zone inverse 6.6.in-addr.arpa (adresses 6.6.0.0/16 -> noms).
+; Ces adresses appartiennent à Malory : c'est donc elle qui choisit leurs noms.
+
+$TTL 60
+@        IN SOA  ns.malory.test. hostmaster.malory.test. ( 1 3600 600 86400 60 )
+         IN NS   ns.malory.test.
+
+1.0      IN PTR  routeur.malory.test.
+6.6      IN PTR  mta.alice.test.     ; 6.6.6.6 (malory_client) : Malory se fait passer pour alice
+6.66     IN PTR  ns.malory.test.     ; 6.6.66.6 (malory_host)

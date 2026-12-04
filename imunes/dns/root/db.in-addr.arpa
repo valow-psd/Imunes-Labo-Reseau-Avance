@@ -1,0 +1,12 @@
+; Zone in-addr.arpa. : recherches inverses (adresse -> nom), servie par a.root-servers.net.
+; Chaque bloc d'adresses est délégué au serveur DNS de celui qui le possède.
+; Non signée.
+
+$TTL 60
+@        IN SOA  a.root-servers.net. hostmaster.root-servers.net. ( 1 3600 600 86400 60 )
+         IN NS   a.root-servers.net.
+
+46.88.129     IN NS   ns.alice.test.           ; 129.88.46.0/24   réseau d'alice
+24.83.195     IN NS   ns.bob.test.             ; 195.83.24.0/24   réseau de bob
+41.233.35     IN NS   ns.thirdservices.test.   ; 35.233.41.0/24   réseau des services tiers
+6.6           IN NS   ns.malory.test.          ; 6.6.0.0/16       réseau de Malory

@@ -1,0 +1,14 @@
+; Zone alice.test, servie par ns.alice.test (129.88.46.53) : c'est vous qui l'administrez.
+; Après chaque modification : augmentez le numéro de série (le 1 du SOA), enregistrez,
+; puis lancez ./recharger_dns.sh alice depuis le dossier imunes/ (sur votre poste).
+
+$TTL 60
+@        IN SOA  ns.alice.test. hostmaster.alice.test. ( 1 3600 600 86400 60 )
+         IN NS   ns.alice.test.
+
+ns       IN A    129.88.46.53     ; le serveur DNS d'alice
+poste    IN A    129.88.46.2      ; le poste d'alice (alice_client)
+msa      IN A    129.88.46.14     ; le serveur d'envoi (soumission, port 587)
+mta      IN A    129.88.46.30     ; le MTA : livre le courrier aux serveurs des destinataires
+
+; Alice ne reçoit pas de courrier : pas de MX.

@@ -1,0 +1,9 @@
+; Zone « net. », servie par a.gtld-servers.net : seulement les noms des serveurs
+; de la racine et des TLD du bac à sable. Non signée.
+
+$TTL 60
+@        IN SOA  a.gtld-servers.net. hostmaster.net. ( 1 3600 600 86400 60 )
+         IN NS   a.gtld-servers.net.
+
+a.root-servers.net.   IN A   198.41.0.4
+a.gtld-servers.net.   IN A   192.5.6.30

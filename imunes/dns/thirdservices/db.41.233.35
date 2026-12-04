@@ -1,0 +1,13 @@
+; Zone inverse 41.233.35.in-addr.arpa (adresses 35.233.41.0/24 -> noms).
+; Elle appartient à l'hébergeur thirdservices.test.
+
+$TTL 60
+@        IN SOA  ns.thirdservices.test. hostmaster.thirdservices.test. ( 2 3600 600 86400 60 )
+         IN NS   ns.thirdservices.test.
+
+1        IN PTR  routeur.thirdservices.test.
+7        IN PTR  campagnes.thirdservices.test.
+8        IN PTR  relais.thirdservices.test.
+36       IN PTR  etat.thirdservices.test.
+177      IN PTR  service4.thirdservices.test.
+203      IN PTR  ns.thirdservices.test.

@@ -1,0 +1,3 @@
+; Les serveurs de la racine du bac à sable : le seul point de départ du résolveur.
+.                     3600000  IN  NS  a.root-servers.net.
+a.root-servers.net.   3600000  IN  A   198.41.0.4

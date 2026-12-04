@@ -1,0 +1,9 @@
+; Zone casse.test : elle contient une faute. Vérifiez-la avec named-checkzone.
+; (Elle n'est servie par aucun serveur : c'est un exercice.)
+
+$TTL 300
+@       IN SOA  ns.casse.test. admin.casse.test. ( 1 3600 600 86400 300 )
+        IN NS   ns.casse.test.
+ns      IN A    192.0.2.53
+www     IN A    192.0.2.300
+mail    IN A    192.0.2.25

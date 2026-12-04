@@ -1,0 +1,12 @@
+; Zone inverse 46.88.129.in-addr.arpa (adresses 129.88.46.0/24 -> noms).
+; Elle appartient à celui qui possède ces adresses : ici, l'organisation d'alice.
+
+$TTL 60
+@        IN SOA  ns.alice.test. hostmaster.alice.test. ( 1 3600 600 86400 60 )
+         IN NS   ns.alice.test.
+
+1        IN PTR  routeur.alice.test.
+2        IN PTR  poste.alice.test.
+14       IN PTR  msa.alice.test.
+30       IN PTR  mta.alice.test.
+53       IN PTR  ns.alice.test.

@@ -1,0 +1,12 @@
+; Zone inverse 24.83.195.in-addr.arpa (adresses 195.83.24.0/24 -> noms).
+; Elle appartient à celui qui possède ces adresses : ici, l'organisation de bob.
+
+$TTL 60
+@        IN SOA  ns.bob.test. hostmaster.bob.test. ( 1 3600 600 86400 60 )
+         IN NS   ns.bob.test.
+
+1        IN PTR  routeur.bob.test.
+87       IN PTR  mta.bob.test.
+123      IN PTR  ns.bob.test.
+178      IN PTR  mda.bob.test.
+194      IN PTR  poste.bob.test.

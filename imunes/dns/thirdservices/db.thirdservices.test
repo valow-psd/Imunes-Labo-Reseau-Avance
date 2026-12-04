@@ -1,0 +1,13 @@
+; Zone thirdservices.test, servie par ns.thirdservices.test (35.233.41.203) :
+; un hébergeur qui propose des services aux autres domaines.
+
+$TTL 60
+@          IN SOA  ns.thirdservices.test. hostmaster.thirdservices.test. ( 3 3600 600 86400 60 )
+           IN NS   ns.thirdservices.test.
+
+ns         IN A    35.233.41.203    ; le serveur DNS de l'hébergeur
+relais     IN A    35.233.41.8      ; thirdservice_host_1 : filtrage du courrier (relais)
+campagnes  IN A    35.233.41.7      ; thirdservice_host_2 : envoi de newsletters pour ses clients
+etat       IN A    35.233.41.36     ; thirdservice_host_3 : la page d'état du bac à sable (port 8080)
+service4   IN A    35.233.41.177    ; thirdservice_host_4
+annuaire   IN A    35.233.41.177    ; thirdservice_host_4 : annuaire de clés LVN « Charles Public Key » (thème E), TCP 7070

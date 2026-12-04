@@ -1,0 +1,15 @@
+; Zone bob.test, servie par ns.bob.test (195.83.24.123) : c'est vous qui l'administrez.
+; Après chaque modification : augmentez le numéro de série (le 1 du SOA), enregistrez,
+; puis lancez ./recharger_dns.sh bob depuis le dossier imunes/ (sur votre poste).
+
+$TTL 60
+@        IN SOA  ns.bob.test. hostmaster.bob.test. ( 1 3600 600 86400 60 )
+         IN NS   ns.bob.test.
+
+ns       IN A    195.83.24.123    ; le serveur DNS de bob
+poste    IN A    195.83.24.194    ; le poste de bob (bob_client)
+mta      IN A    195.83.24.87     ; le serveur de mail (réception, port 25)
+mda      IN A    195.83.24.178    ; les boîtes aux lettres
+
+; Le serveur qui reçoit le courrier de bob.test
+@        IN MX   10 mta.bob.test.

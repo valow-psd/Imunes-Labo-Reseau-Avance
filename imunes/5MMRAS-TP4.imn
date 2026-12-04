@@ -1,0 +1,857 @@
+{
+    "options" : {
+        "version" : "2"
+    },
+    "nodes"   : {
+        "n0"  : {
+            "type"                : "pc",
+            "name"                : "alice_client",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l3",
+                    "ipv4_addrs" : ["129.88.46.2/24"],
+                    "mac"        : "42:00:aa:00:00:03"
+                }
+            }
+        },
+        "n1"  : {
+            "type"                : "host",
+            "name"                : "alice_msa",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l0",
+                    "ipv4_addrs" : ["129.88.46.14/24"],
+                    "mac"        : "42:00:aa:00:00:00"
+                }
+            }
+        },
+        "n2"  : {
+            "type"                : "host",
+            "name"                : "alice_mta",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l1",
+                    "ipv4_addrs" : ["129.88.46.30/24"],
+                    "mac"        : "42:00:aa:00:00:01"
+                }
+            }
+        },
+        "n3"  : {
+            "type"                : "host",
+            "name"                : "alice_nameserver",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l2",
+                    "ipv4_addrs" : ["129.88.46.53/24"],
+                    "mac"        : "42:00:aa:00:00:02"
+                }
+            }
+        },
+        "n4"  : {
+            "type"   : "lanswitch",
+            "name"   : "alice_switch",
+            "ifaces" : {
+                "ifc0" : {
+                    "type" : "phys",
+                    "name" : "e0",
+                    "link" : "l0"
+                },
+                "ifc1" : {
+                    "type" : "phys",
+                    "name" : "e1",
+                    "link" : "l1"
+                },
+                "ifc2" : {
+                    "type" : "phys",
+                    "name" : "e2",
+                    "link" : "l2"
+                },
+                "ifc3" : {
+                    "type" : "phys",
+                    "name" : "e3",
+                    "link" : "l3"
+                },
+                "ifc4" : {
+                    "type" : "phys",
+                    "name" : "e4",
+                    "link" : "l8"
+                }
+            }
+        },
+        "n5"  : {
+            "type"                : "host",
+            "name"                : "bob_mta",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l4",
+                    "ipv4_addrs" : ["195.83.24.87/24"],
+                    "mac"        : "42:00:aa:00:00:04"
+                }
+            }
+        },
+        "n6"  : {
+            "type"                : "host",
+            "name"                : "bob_mda",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l5",
+                    "ipv4_addrs" : ["195.83.24.178/24"],
+                    "mac"        : "42:00:aa:00:00:05"
+                }
+            }
+        },
+        "n7"  : {
+            "type"                : "host",
+            "name"                : "bob_nameserver",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l6",
+                    "ipv4_addrs" : ["195.83.24.123/24"],
+                    "mac"        : "42:00:aa:00:00:06"
+                }
+            }
+        },
+        "n8"  : {
+            "type"   : "lanswitch",
+            "name"   : "bob_switch",
+            "ifaces" : {
+                "ifc0" : {
+                    "type" : "phys",
+                    "name" : "e0",
+                    "link" : "l4"
+                },
+                "ifc1" : {
+                    "type" : "phys",
+                    "name" : "e1",
+                    "link" : "l5"
+                },
+                "ifc2" : {
+                    "type" : "phys",
+                    "name" : "e2",
+                    "link" : "l6"
+                },
+                "ifc3" : {
+                    "type" : "phys",
+                    "name" : "e3",
+                    "link" : "l7"
+                },
+                "ifc4" : {
+                    "type" : "phys",
+                    "name" : "e4",
+                    "link" : "l9"
+                }
+            }
+        },
+        "n9"  : {
+            "type"                : "pc",
+            "name"                : "bob_client",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l7",
+                    "ipv4_addrs" : ["195.83.24.194/24"],
+                    "mac"        : "42:00:aa:00:00:07"
+                }
+            }
+        },
+        "n10" : {
+            "type"                : "router",
+            "name"                : "router1",
+            "model"               : "frr",
+            "router_config"       : "rip 1 ripng 1 ospf 0 ospf6 0 bgp 0 ldp 0",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l8",
+                    "ipv4_addrs" : ["129.88.46.1/24"],
+                    "mac"        : "42:00:aa:00:00:08"
+                },
+                "ifc2" : {
+                    "type"       : "phys",
+                    "name"       : "eth1",
+                    "link"       : "l9",
+                    "ipv4_addrs" : ["195.83.24.1/24"],
+                    "mac"        : "42:00:aa:00:00:09"
+                },
+                "ifc3" : {
+                    "type"       : "phys",
+                    "name"       : "eth2",
+                    "link"       : "l15",
+                    "ipv4_addrs" : ["35.233.41.1/24"],
+                    "mac"        : "42:00:aa:00:00:0f"
+                },
+                "ifc4" : {
+                    "type"       : "phys",
+                    "name"       : "eth3",
+                    "link"       : "l18",
+                    "ipv4_addrs" : ["6.6.0.1/16"],
+                    "mac"        : "42:00:aa:00:00:12"
+                },
+                "ifc5" : {
+                    "type"       : "phys",
+                    "name"       : "eth4",
+                    "link"       : "l19",
+                    "ipv4_addrs" : ["8.8.8.1/24"],
+                    "mac"        : "42:00:aa:00:00:13"
+                },
+                "ifc6" : {
+                    "type"       : "phys",
+                    "name"       : "eth5",
+                    "link"       : "l20",
+                    "ipv4_addrs" : ["192.5.6.1/24"],
+                    "mac"        : "42:00:aa:00:00:15"
+                },
+                "ifc7" : {
+                    "type"       : "phys",
+                    "name"       : "eth6",
+                    "link"       : "l21",
+                    "ipv4_addrs" : ["198.41.0.1/24"],
+                    "ipv6_addrs" : ["fc00::1/64"],
+                    "mac"        : "42:00:aa:00:00:18"
+                }
+            }
+        },
+        "n11" : {
+            "type"                : "host",
+            "name"                : "thirdservice_host_1",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l10",
+                    "ipv4_addrs" : ["35.233.41.8/24"],
+                    "mac"        : "42:00:aa:00:00:0a"
+                }
+            }
+        },
+        "n12" : {
+            "type"                : "host",
+            "name"                : "thirdservice_host_3",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l14",
+                    "ipv4_addrs" : ["35.233.41.36/24"],
+                    "mac"        : "42:00:aa:00:00:0e"
+                }
+            }
+        },
+        "n13" : {
+            "type"                : "host",
+            "name"                : "thirdservice_host_2",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l11",
+                    "ipv4_addrs" : ["35.233.41.7/24"],
+                    "mac"        : "42:00:aa:00:00:0b"
+                }
+            }
+        },
+        "n14" : {
+            "type"                : "host",
+            "name"                : "thirdservice_host_4",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l12",
+                    "ipv4_addrs" : ["35.233.41.177/24"],
+                    "mac"        : "42:00:aa:00:00:0c"
+                }
+            }
+        },
+        "n15" : {
+            "type"                : "host",
+            "name"                : "thirdservice_nameserver",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l13",
+                    "ipv4_addrs" : ["35.233.41.203/24"],
+                    "mac"        : "42:00:aa:00:00:0d"
+                }
+            }
+        },
+        "n16" : {
+            "type"   : "lanswitch",
+            "name"   : "switch1",
+            "ifaces" : {
+                "ifc0" : {
+                    "type" : "phys",
+                    "name" : "e0",
+                    "link" : "l10"
+                },
+                "ifc1" : {
+                    "type" : "phys",
+                    "name" : "e1",
+                    "link" : "l11"
+                },
+                "ifc2" : {
+                    "type" : "phys",
+                    "name" : "e2",
+                    "link" : "l12"
+                },
+                "ifc3" : {
+                    "type" : "phys",
+                    "name" : "e3",
+                    "link" : "l13"
+                },
+                "ifc4" : {
+                    "type" : "phys",
+                    "name" : "e4",
+                    "link" : "l14"
+                },
+                "ifc5" : {
+                    "type" : "phys",
+                    "name" : "e5",
+                    "link" : "l15"
+                }
+            }
+        },
+        "n17" : {
+            "type"                : "pc",
+            "name"                : "malory_client",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l16",
+                    "ipv4_addrs" : ["6.6.6.6/16"],
+                    "mac"        : "42:00:aa:00:00:10"
+                }
+            }
+        },
+        "n18" : {
+            "type"   : "lanswitch",
+            "name"   : "switch2",
+            "ifaces" : {
+                "ifc0" : {
+                    "type" : "phys",
+                    "name" : "e0",
+                    "link" : "l16"
+                },
+                "ifc1" : {
+                    "type" : "phys",
+                    "name" : "e1",
+                    "link" : "l17"
+                },
+                "ifc2" : {
+                    "type" : "phys",
+                    "name" : "e2",
+                    "link" : "l18"
+                }
+            }
+        },
+        "n19" : {
+            "type"                : "host",
+            "name"                : "malory_host",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l17",
+                    "ipv4_addrs" : ["6.6.66.6/16"],
+                    "mac"        : "42:00:aa:00:00:11"
+                }
+            }
+        },
+        "n20" : {
+            "type"                : "host",
+            "name"                : "a_root-server_net",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l21",
+                    "ipv4_addrs" : ["198.41.0.4/24"],
+                    "ipv6_addrs" : ["fc00::10/64"],
+                    "mac"        : "42:00:aa:00:00:17"
+                }
+            }
+        },
+        "n21" : {
+            "type"                : "host",
+            "name"                : "a_gtld-servers_net",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"],
+                    "ipv6_addrs" : ["::1/128"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l20",
+                    "ipv4_addrs" : ["192.5.6.30/24"],
+                    "mac"        : "42:00:aa:00:00:16"
+                }
+            }
+        },
+        "n22" : {
+            "type"                : "host",
+            "name"                : "dns_resolver",
+            "auto_default_routes" : "enabled",
+            "ifaces"              : {
+                "ifc0" : {
+                    "type"       : "lo",
+                    "name"       : "lo0",
+                    "ipv4_addrs" : ["127.0.0.1/8"]
+                },
+                "ifc1" : {
+                    "type"       : "phys",
+                    "name"       : "eth0",
+                    "link"       : "l19",
+                    "ipv4_addrs" : ["8.8.8.8/8"],
+                    "mac"        : "42:00:aa:00:00:14"
+                }
+            }
+        }
+    },
+    "links"   : {
+        "l0"  : {
+            "peers"        : "n1 n4",
+            "peers_ifaces" : "ifc1 ifc0"
+        },
+        "l1"  : {
+            "peers"        : "n2 n4",
+            "peers_ifaces" : "ifc1 ifc1"
+        },
+        "l2"  : {
+            "peers"        : "n3 n4",
+            "peers_ifaces" : "ifc1 ifc2"
+        },
+        "l3"  : {
+            "peers"        : "n0 n4",
+            "peers_ifaces" : "ifc1 ifc3"
+        },
+        "l4"  : {
+            "peers"        : "n5 n8",
+            "peers_ifaces" : "ifc1 ifc0"
+        },
+        "l5"  : {
+            "peers"        : "n6 n8",
+            "peers_ifaces" : "ifc1 ifc1"
+        },
+        "l6"  : {
+            "peers"        : "n7 n8",
+            "peers_ifaces" : "ifc1 ifc2"
+        },
+        "l7"  : {
+            "peers"        : "n8 n9",
+            "peers_ifaces" : "ifc3 ifc1"
+        },
+        "l8"  : {
+            "peers"        : "n4 n10",
+            "peers_ifaces" : "ifc4 ifc1"
+        },
+        "l9"  : {
+            "peers"        : "n8 n10",
+            "peers_ifaces" : "ifc4 ifc2"
+        },
+        "l10" : {
+            "peers"        : "n16 n11",
+            "peers_ifaces" : "ifc0 ifc1"
+        },
+        "l11" : {
+            "peers"        : "n13 n16",
+            "peers_ifaces" : "ifc1 ifc1"
+        },
+        "l12" : {
+            "peers"        : "n14 n16",
+            "peers_ifaces" : "ifc1 ifc2"
+        },
+        "l13" : {
+            "peers"        : "n15 n16",
+            "peers_ifaces" : "ifc1 ifc3"
+        },
+        "l14" : {
+            "peers"        : "n12 n16",
+            "peers_ifaces" : "ifc1 ifc4"
+        },
+        "l15" : {
+            "peers"        : "n10 n16",
+            "peers_ifaces" : "ifc3 ifc5"
+        },
+        "l16" : {
+            "peers"        : "n18 n17",
+            "peers_ifaces" : "ifc0 ifc1"
+        },
+        "l17" : {
+            "peers"        : "n18 n19",
+            "peers_ifaces" : "ifc1 ifc1"
+        },
+        "l18" : {
+            "peers"        : "n10 n18",
+            "peers_ifaces" : "ifc4 ifc2"
+        },
+        "l19" : {
+            "peers"        : "n10 n22",
+            "peers_ifaces" : "ifc5 ifc1"
+        },
+        "l20" : {
+            "peers"        : "n10 n21",
+            "peers_ifaces" : "ifc6 ifc1"
+        },
+        "l21" : {
+            "peers"        : "n20 n10",
+            "peers_ifaces" : "ifc1 ifc7"
+        }
+    },
+    "gui"     : {
+        "canvases" : {
+            "c0" : {
+                "name" : "Canvas0",
+                "size" : "1900 1620"
+            }
+        },
+        "nodes"    : {
+            "n0"  : {
+                "label"       : "alice_client",
+                "canvas"      : "c0",
+                "iconcoords"  : "120 216",
+                "labelcoords" : "120 247"
+            },
+            "n1"  : {
+                "label"       : "alice_msa",
+                "canvas"      : "c0",
+                "iconcoords"  : "144 120",
+                "labelcoords" : "144 156"
+            },
+            "n2"  : {
+                "label"       : "alice_mta",
+                "canvas"      : "c0",
+                "iconcoords"  : "288 72",
+                "labelcoords" : "288 108"
+            },
+            "n3"  : {
+                "label"       : "alice_nameserver",
+                "canvas"      : "c0",
+                "iconcoords"  : "432 96",
+                "labelcoords" : "432 132"
+            },
+            "n4"  : {
+                "label"       : "alice_switch",
+                "canvas"      : "c0",
+                "iconcoords"  : "288 264",
+                "labelcoords" : "288 287"
+            },
+            "n5"  : {
+                "label"       : "bob_mta",
+                "canvas"      : "c0",
+                "iconcoords"  : "552 96",
+                "labelcoords" : "552 132"
+            },
+            "n6"  : {
+                "label"       : "bob_mda",
+                "canvas"      : "c0",
+                "iconcoords"  : "672 48",
+                "labelcoords" : "672 84"
+            },
+            "n7"  : {
+                "label"       : "bob_nameserver",
+                "canvas"      : "c0",
+                "iconcoords"  : "840 48",
+                "labelcoords" : "840 84"
+            },
+            "n8"  : {
+                "label"       : "bob_switch",
+                "canvas"      : "c0",
+                "iconcoords"  : "672 264",
+                "labelcoords" : "672 287"
+            },
+            "n9"  : {
+                "label"       : "bob_client",
+                "canvas"      : "c0",
+                "iconcoords"  : "888 192",
+                "labelcoords" : "888 223"
+            },
+            "n10" : {
+                "label"       : "router1",
+                "canvas"      : "c0",
+                "iconcoords"  : "456 264",
+                "labelcoords" : "456 289"
+            },
+            "n11" : {
+                "label"       : "thirdservice_host_1",
+                "canvas"      : "c0",
+                "iconcoords"  : "264 672",
+                "labelcoords" : "264 708"
+            },
+            "n12" : {
+                "label"       : "thirdservice_host_3",
+                "canvas"      : "c0",
+                "iconcoords"  : "384 600",
+                "labelcoords" : "384 636"
+            },
+            "n13" : {
+                "label"       : "thirdservice_host_2",
+                "canvas"      : "c0",
+                "iconcoords"  : "600 720",
+                "labelcoords" : "603 750"
+            },
+            "n14" : {
+                "label"       : "thirdservice_host_4",
+                "canvas"      : "c0",
+                "iconcoords"  : "576 600",
+                "labelcoords" : "576 636"
+            },
+            "n15" : {
+                "label"       : "thirdservice_nameserver",
+                "canvas"      : "c0",
+                "iconcoords"  : "456 696",
+                "labelcoords" : "456 732"
+            },
+            "n16" : {
+                "label"       : "switch1",
+                "canvas"      : "c0",
+                "iconcoords"  : "456 456",
+                "labelcoords" : "456 479"
+            },
+            "n17" : {
+                "label"       : "malory_client",
+                "canvas"      : "c0",
+                "iconcoords"  : "72 456",
+                "labelcoords" : "78 483"
+            },
+            "n18" : {
+                "label"       : "switch2",
+                "canvas"      : "c0",
+                "iconcoords"  : "240 384",
+                "labelcoords" : "240 407"
+            },
+            "n19" : {
+                "label"       : "malory_host",
+                "canvas"      : "c0",
+                "iconcoords"  : "192 528",
+                "labelcoords" : "192 564"
+            },
+            "n20" : {
+                "label"       : "a_root-server_net",
+                "canvas"      : "c0",
+                "iconcoords"  : "816 336",
+                "labelcoords" : "816 372"
+            },
+            "n21" : {
+                "label"       : "a_gtld-servers_net",
+                "canvas"      : "c0",
+                "iconcoords"  : "816 480",
+                "labelcoords" : "816 516"
+            },
+            "n22" : {
+                "label"       : "dns_resolver",
+                "canvas"      : "c0",
+                "iconcoords"  : "816 624",
+                "labelcoords" : "816 660"
+            }
+        },
+        "links"    : {
+            "l0"  : {
+                "peers" : "n1 n4"
+            },
+            "l1"  : {
+                "peers" : "n2 n4"
+            },
+            "l2"  : {
+                "peers" : "n3 n4"
+            },
+            "l3"  : {
+                "peers" : "n0 n4"
+            },
+            "l4"  : {
+                "peers" : "n5 n8"
+            },
+            "l5"  : {
+                "peers" : "n6 n8"
+            },
+            "l6"  : {
+                "peers" : "n7 n8"
+            },
+            "l7"  : {
+                "peers" : "n8 n9"
+            },
+            "l8"  : {
+                "peers" : "n4 n10"
+            },
+            "l9"  : {
+                "peers" : "n8 n10"
+            },
+            "l10" : {
+                "peers" : "n16 n11"
+            },
+            "l11" : {
+                "peers" : "n13 n16"
+            },
+            "l12" : {
+                "peers" : "n14 n16"
+            },
+            "l13" : {
+                "peers" : "n15 n16"
+            },
+            "l14" : {
+                "peers" : "n12 n16"
+            },
+            "l15" : {
+                "peers" : "n10 n16"
+            },
+            "l16" : {
+                "peers" : "n18 n17"
+            },
+            "l17" : {
+                "peers" : "n18 n19"
+            },
+            "l18" : {
+                "peers" : "n10 n18"
+            },
+            "l19" : {
+                "peers" : "n10 n22"
+            },
+            "l20" : {
+                "peers" : "n10 n21"
+            },
+            "l21" : {
+                "peers" : "n20 n10"
+            }
+        }
+    }
+}

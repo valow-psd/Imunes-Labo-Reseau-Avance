@@ -1,0 +1,26 @@
+; Zone de la TLD « test. », servie par a.gtld-servers.net (192.5.6.30).
+; BIND la signe automatiquement (voir named.conf) : ne mettez ici que les données.
+
+$TTL 60
+@        IN SOA  a.gtld-servers.net. hostmaster.test. ( 1 3600 600 86400 60 )
+         IN NS   a.gtld-servers.net.
+
+; --- Les domaines de deuxième niveau ----------------------------------------------
+; Pour chacun : son serveur DNS (NS) et l'adresse de ce serveur (la glue).
+; Seul bob.test est signé (DNSSEC) : son DS, empreinte de sa clé, le raccroche
+; à la chaîne de confiance.
+
+alice              IN NS   ns.alice
+ns.alice           IN A    129.88.46.53
+; alice.test n'est pas encore signée : pas de DS. Une fois la zone signée,
+; le DS de alice.test viendra ici.
+
+bob                IN NS   ns.bob
+ns.bob             IN A    195.83.24.123
+bob                IN DS   17453 13 2 DDC5275922580213553F6658D25959C0BE1023E0A277521FA0FCB18B0F2CF2CD
+
+thirdservices      IN NS   ns.thirdservices
+ns.thirdservices   IN A    35.233.41.203
+
+malory             IN NS   ns.malory
+ns.malory          IN A    6.6.66.6

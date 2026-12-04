@@ -1,0 +1,21 @@
+; Zone racine « . », servie par a.root-servers.net (198.41.0.4).
+; BIND la signe automatiquement (voir named.conf) : ne mettez ici que les données.
+
+$TTL 60
+@        IN SOA  a.root-servers.net. hostmaster.root-servers.net. ( 1 3600 600 86400 60 )
+         IN NS   a.root-servers.net.
+
+; --- Délégation de la TLD test. au serveur a.gtld-servers.net -------------------
+test.                IN NS   a.gtld-servers.net.
+test.                IN DS   6774 13 2 B49B3BFF2ECF407BFB780031C56240962BA1BB28765EC546B7AEC41DF526A2CC
+
+; --- Délégation de net. (où sont rangés les noms des serveurs de la racine et des TLD)
+net.                 IN NS   a.gtld-servers.net.
+
+; Glue : les adresses des serveurs cités ci-dessus, pour que le résolveur puisse les joindre
+a.gtld-servers.net.  IN A    192.5.6.30
+a.root-servers.net.  IN A    198.41.0.4
+
+; --- Délégation de in-addr.arpa. (recherches inverses, adresse -> nom) -----------
+; Elle est servie par ce même serveur (zone db.in-addr.arpa).
+in-addr.arpa.        IN NS   a.root-servers.net.

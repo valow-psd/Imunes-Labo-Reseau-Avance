@@ -1,0 +1,8 @@
+; Zone malory.test, servie par ns.malory.test (6.6.66.6, malory_host).
+
+$TTL 60
+@        IN SOA  ns.malory.test. hostmaster.malory.test. ( 1 3600 600 86400 60 )
+         IN NS   ns.malory.test.
+
+ns       IN A    6.6.66.6         ; malory_host : le serveur DNS de Malory
+poste    IN A    6.6.6.6          ; malory_client : le poste de Malory
