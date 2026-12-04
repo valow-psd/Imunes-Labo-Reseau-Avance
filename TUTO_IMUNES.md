@@ -30,6 +30,15 @@ cd ~/Projet/imunes
 
 Lors de cette première fois, `start.sh` signale **deux erreurs normales** : `annuaire.py` et `annuaire_pirate.py` ne démarrent pas, car leurs clés n'existent pas encore. L'étape suivante règle ça.
 
+### 2 bis. Vérifier que le DNS répond (indispensable)
+
+```sh
+himage alice_client dig +short mta.bob.test      # doit afficher 195.83.24.87
+```
+
+Si `timed out` s'affiche, rien ne marchera : les mails ne partent pas (« nom inconnu dans le DNS »). Relancez le résolveur avec `./recharger_dns.sh resolveur`, attendez 5 s et réessayez. Si ça ne marche toujours pas : `./arret.sh`, Terminate, Execute, `./start.sh`.
+Depuis le 4 décembre, `lvn_tests.sh` fait cette vérification lui-même et s'arrête si le DNS reste muet.
+
 ## 3. Préparer LVN (une seule fois par session)
 
 ```sh
@@ -107,6 +116,7 @@ Puis **Experiment → Terminate** dans IMUNES.
 
 | Symptôme | Cause probable / solution |
 |---|---|
+| `;; communications error to 8.8.8.8#53: timed out`, `nom inconnu dans le DNS` | Le résolveur ne répond pas (souvent : relancé trop vite, l'ancien `named` occupait encore le port 53). Voir §2 bis. |
 | `✗ pas de clé pour l'annuaire` dans le journal | `./lvn_tests.sh preparer` n'a pas été lancé, ou l'a été hors de `imunes/`. |
 | `annuaire injoignable` dès T3 | L'annuaire ne tourne pas : `himage thirdservice_host_4 cat /var/5MMRAS/serveur.log`. |
 | `dig` ne renvoie rien après une modification de zone | `./recharger_dns.sh bob` affiche-t-il une erreur ? Attendre 5 s (cache du résolveur). |

@@ -115,6 +115,10 @@ Ce sont des verrous et des impasses trouvés « par notre propre travail », ce 
 ## Journal
 
 - **2 déc.** : cadrage. Fichier de suivi créé. Décisions : RSA, annuaire sur `thirdservice_host_4`, périmètre P1–P6.
+- **4 déc.** : **1re séance IMUNES** (ensipc605). Le résolveur DNS 8.8.8.8 est resté muet pendant toute la séance. Cause probable : `lancer_named.sh` ne laisse qu'1 s à l'ancien `named` pour s'arrêter, et la préparation relançait le résolveur deux fois de suite. Aucun mail n'a pu partir (« msa.alice.test : nom inconnu dans le DNS »).
+  - **Résultats valables** (ne dépendent pas du DNS) : T7 (3 attaques sur l'annuaire), T8 (annuaire injoignable, mode strict), T11 (P6 et refus du retour arrière), coût de la clé jetable, tailles des requêtes.
+  - **À refaire** : T0 à T6, T9, T10, T12, T13 (envois).
+  - Correction : `lvn_tests.sh` arrête proprement `named` et vérifie le DNS (`verifier_dns`), et le tuto a un §2 bis. Résultats bruts : `lvn_resultats.txt`, `resulat_journal.txt`.
 - **4 déc.** : spécification détaillée du protocole écrite pour la RFC (`SPEC_PROTOCOLE_LVN.md`), avec 11 points à trancher.
 - **2 déc.** : développement complet hors IMUNES (RSA, annuaire, P3, P4, P6, faux annuaire), 40 vérifications locales OK. Script `imunes/lvn_tests.sh` et tuto prêts, **non testés dans IMUNES**.
 - **2 déc.** : VM FreeBSD écartée. Le Mac est en ARM, il faudrait FreeBSD arm64 sous UTM, l'interface graphique (X11) pour IMUNES, et reconstruire le système des nœuds avec `named`, `dig` et Python comme sur les PC de l'école. Trop long et risqué avant le 13 décembre. On garde les PC Ensimag.

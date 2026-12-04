@@ -1,0 +1,101 @@
+[root@ensipc605 ~/Downloads/Imunes-Labo-Reseau-Avance-main/imunes]# ./journal.sh
+[msa.alice.test] démarré : j'écoute sur 129.88.46.14, port 587
+[mta.alice.test] démarré : j'écoute sur 129.88.46.30, port 25
+[mta.bob.test] démarré : j'écoute sur 195.83.24.87, port 25
+[mda.bob.test] démarré : j'écoute sur 195.83.24.178, port 25
+[relais.thirdservices.test] démarré : j'écoute sur 35.233.41.8, port 25
+[campagnes.thirdservices.test] démarré : j'écoute sur 35.233.41.7, port 587
+[annuaire.thirdservices.test] annuaire prêt sur le port 7070 (clé 3712:bea2:6b8a:9134, 0 clés enregistrées, exiger_dns=False)
+[faux-annuaire.malory.test] port 7070 : forger
+[faux-annuaire.malory.test] port 7071 : espionner
+[faux-annuaire.malory.test] port 7072 : modifier
+[msa.alice.test] démarré : j'écoute sur 129.88.46.14, port 587
+[mta.alice.test] démarré : j'écoute sur 129.88.46.30, port 25
+[mta.bob.test] démarré : j'écoute sur 195.83.24.87, port 25
+[mda.bob.test] démarré : j'écoute sur 195.83.24.178, port 25
+[relais.thirdservices.test] démarré : j'écoute sur 35.233.41.8, port 25
+[campagnes.thirdservices.test] démarré : j'écoute sur 35.233.41.7, port 587
+[annuaire.thirdservices.test] annuaire prêt sur le port 7070 (clé 3712:bea2:6b8a:9134, 0 clés enregistrées, exiger_dns=False)
+[faux-annuaire.malory.test] port 7070 : forger
+[faux-annuaire.malory.test] port 7071 : espionner
+[faux-annuaire.malory.test] port 7072 : modifier
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 195.83.24.194 (1581 octets, chiffrée)
+⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : mail impossible (pas de MX pour bob.test)
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1581 octets, chiffrée)
+⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : mail impossible (pas de MX pour bob.test)
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1149 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : demande inconnue ou expirée
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1149 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : demande inconnue ou expirée
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1149 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : demande inconnue ou expirée
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1149 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : demande inconnue ou expirée
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[faux-annuaire.malory.test] <- 129.88.46.2, port 7070 (forger)
+[faux-annuaire.malory.test] requête illisible pour Malory (déchiffrement RSA impossible (mauvaise clé, ou bloc modifié))
+[faux-annuaire.malory.test] réponse forgée : TROUVE avec la clé de Malory (1dab:2920:bc4a:a616)
+[faux-annuaire.malory.test] <- 129.88.46.2, port 7071 (espionner)
+[faux-annuaire.malory.test] requête vue en transit : LVN1 AQEAGXa3MlvqOXrNUxfit5MMNfUOqPu9UMnd06hE+Ql8bMMYtUwQ2Ns… (1109 octets, rien de lisible)
+[annuaire.thirdservices.test] <- requête de 6.6.66.6 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[faux-annuaire.malory.test] réponse vue en transit : LVN1 AQEAlplS5SVIrcResvGnmSu9amMAaaP/Ttn8cwyi9paAK7bGApLlGPo… (501 octets, rien de lisible)
+[faux-annuaire.malory.test] <- 129.88.46.2, port 7072 (modifier)
+[annuaire.thirdservices.test] <- requête de 6.6.66.6 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[faux-annuaire.malory.test] réponse modifiée au passage (dernier octet)
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:carol@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] le client n'a pas la dernière liste d'annuaires : version 2 jointe à la réponse
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] le client n'a pas la dernière liste d'annuaires : version 1 jointe à la réponse
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1581 octets, chiffrée)
+⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : mail impossible (pas de MX pour bob.test)
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1141 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : demande inconnue ou expirée
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 195.83.24.194 (1581 octets, chiffrée)
+⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : mail impossible (pas de MX pour bob.test)
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1581 octets, chiffrée)
+⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : mail impossible (pas de MX pour bob.test)
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1141 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : demande inconnue ou expirée
+[annuaire.thirdservices.test] <- requête de 195.83.24.194 (1581 octets, chiffrée)
+⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : mail impossible (pas de MX pour bob.test)
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU

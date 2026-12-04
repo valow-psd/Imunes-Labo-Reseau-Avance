@@ -31,20 +31,60 @@ envoi() {
       --mot-de-passe soleil --a "$dest" --sujet "$sujet" --corps "$CORPS" --via msa.alice.test "$@"
 }
 
-dernier() { himage bob_mda sh -c "ls ${1:-$BOITE} | tail -1"; }
-stocke()  { f=$(dernier "$1"); cmd himage bob_mda cat "${1:-$BOITE}/$f"; }
+dernier() { himage bob_mda sh -c "ls ${1:-$BOITE} 2>/dev/null | tail -1"; }
+stocke()  { f=$(dernier "$1"); if [ -n "$f" ]; then cmd himage bob_mda cat "${1:-$BOITE}/$f"
+            else note "PROBLÈME : aucun mail dans ${1:-$BOITE}"; fi; }
+# Le dernier mail stocké chez bob, déchiffré avec la clé de Malory
+malory_dechiffre() { f=$(dernier); if [ -n "$f" ]; then
+                       cmd himage bob_mda $LABO/lvn.py dechiffrer "$BOITE/$f" malory@malory.test
+                     else note "PROBLÈME : aucun mail stocké à déchiffrer"; fi; }
 lire_bob() { cmd himage bob_client env LVN_MODE=${1:-annuaire} $LABO/lire_boite.py ${2:-bob@bob.test} dernier; }
 verdict() { if himage bob_mda sh -c "grep -q hunter2 $BOITE/\$(ls $BOITE | tail -1)"; then
               note "VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob"
             else note "VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair"; fi; }
 
-recharger_bob() { cmd ./recharger_dns.sh bob >/dev/null; sleep 2; }
+# --- DNS -------------------------------------------------------------------------------
+# On ne passe pas par recharger_dns.sh : il ne laisse qu'une seconde à l'ancien named pour
+# s'arrêter, et le nouveau peut alors ne pas réussir à écouter sur le port 53 (DNS muet,
+# « timed out »). Ici, on attend que l'ancien soit vraiment arrêté.
+relancer_dns() {        # relancer_dns DOSSIER (root gtld alice bob thirdservices malory resolveur)
+  case "$1" in
+    root) n=a_root-server_net ;; gtld) n=a_gtld-servers_net ;; alice) n=alice_nameserver ;;
+    bob) n=bob_nameserver ;; thirdservices) n=thirdservice_nameserver ;; malory) n=malory_host ;;
+    resolveur) n=dns_resolver ;;
+  esac
+  himage "$n" sh -c '
+    p=$(cat /var/5MMRAS/dns/named.pid 2>/dev/null)
+    [ -n "$p" ] && kill "$p" 2>/dev/null
+    i=0; while [ -n "$p" ] && kill -0 "$p" 2>/dev/null && [ $i -lt 20 ]; do sleep 0.5; i=$((i+1)); done
+    pkill -x named 2>/dev/null; sleep 1
+    rm -f /var/5MMRAS/dns/named.pid' < /dev/null
+  himage "$n" sh /tmp/5MMRAS/imunes/dns/lancer_named.sh "$1" < /dev/null
+}
+
+dns_repond() { [ "$(himage alice_client dig +short +time=2 +tries=1 mta.bob.test < /dev/null)" = "195.83.24.87" ]; }
+
+# Vérifie que le résolveur répond ; sinon le relance proprement, puis abandonne s'il reste muet.
+verifier_dns() {
+  dns_repond && { note "DNS OK (mta.bob.test -> 195.83.24.87)"; return 0; }
+  note "le résolveur 8.8.8.8 ne répond pas : on le relance proprement"
+  relancer_dns resolveur; sleep 3
+  dns_repond && { note "DNS OK après relance"; return 0; }
+  note "PROBLÈME : le DNS ne répond toujours pas."
+  note "Vérifiez : himage alice_client dig mta.bob.test ; sinon ./arret.sh, Terminate, Execute, ./start.sh"
+  exit 1
+}
+
+# Après une modification de la zone de bob : relancer son serveur, puis attendre la fin du
+# cache du résolveur (5 s, voir dns/resolveur/named.conf). Le résolveur n'est pas relancé.
+recharger_bob() { printf '\n$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)\n'
+                  relancer_dns bob; sleep 6; verifier_dns; }
 
 # P4 : enregistre la clé CLE pour bob@bob.test depuis le nœud NOEUD, avec le code lu dans la boîte
 # de bob (comme bob le ferait en lisant son mail). Affiche tout. Renvoie le code de confirmer.
 # usage : enregistrer NOEUD CLE [voler]   (« voler » : Malory récupère le code dans la boîte)
 enregistrer() {
-  noeud=$1; cle=$2
+  noeud=$1; cle=$2; DEMANDE=""; CODE=""
   printf '\n$ himage %s %s/lvn.py enregistrer bob@bob.test %s\n' "$noeud" "$LABO" "$cle"
   sortie=$(himage "$noeud" $LABO/lvn.py enregistrer bob@bob.test "$cle"); echo "$sortie"
   DEMANDE=$(echo "$sortie" | sed -n 's/.*confirmer [^ ]* \([a-z2-7]*\) CODE.*/\1/p')
@@ -54,7 +94,8 @@ enregistrer() {
   CODE=$(himage bob_mda sh -c "grep -rh -A1 'Demande : $DEMANDE' $BOITE" | sed -n 's/.*Code LVN : \([0-9]*\).*/\1/p' | head -1)
   note "code lu dans la boîte de bob : $CODE"
 }
-confirmer() { cmd himage "$1" $LABO/lvn.py confirmer bob@bob.test "$DEMANDE" "$2" "$3"; }
+confirmer() { if [ -z "$DEMANDE" ]; then note "PROBLÈME : pas de numéro de demande, confirmation sautée"; return 1; fi
+              cmd himage "$1" $LABO/lvn.py confirmer bob@bob.test "$DEMANDE" "$2" "$3"; }
 
 config_annuaire() { printf '{"exiger_dns": %s}\n' "$1" > ../labo/annuaire_config.json; note "annuaire : exiger_dns=$1"; }
 
@@ -70,8 +111,11 @@ preparer() {
   note "solution naïve : clé de bob publiée en TXT dans sa zone"
   cmd ../labo/lvn.py zone-txt $ZONE_BOB bob._lvn bob@bob.test
   cmd ../labo/lvn.py zone-valeur $ZONE_BOB bob._lvn-defi
-  cmd ./recharger_dns.sh bob
-  cmd ./recharger_dns.sh thirdservices
+  relancer_dns bob
+  relancer_dns thirdservices
+  relancer_dns resolveur
+  sleep 3
+  verifier_dns
   note "remise à zéro : clés enregistrées dans l'annuaire, mises à jour reçues par alice"
   himage thirdservice_host_4 rm -f /var/5MMRAS/annuaire/cles.json
   himage alice_client rm -rf /var/5MMRAS/lvn
@@ -106,7 +150,7 @@ T2() {
   envoi dns
   verdict
   note "Malory (ou l'admin du serveur de bob, de mèche avec elle) déchiffre la copie stockée :"
-  cmd himage bob_mda $LABO/lvn.py dechiffrer "$BOITE/$(dernier)" malory@malory.test
+  malory_dechiffre
   note "et bob ne peut plus lire son propre mail :"
   lire_bob dns
   note "remise en place de la vraie clé de bob dans le DNS"
@@ -137,7 +181,7 @@ T5() {
   cmd ../labo/lvn.py zone-txt $ZONE_BOB bob._lvn malory@malory.test
   recharger_bob
   envoi annuaire "" "Confidentiel (annuaire, TXT piégé)"
-  cmd himage bob_mda $LABO/lvn.py dechiffrer "$BOITE/$(dernier)" malory@malory.test
+  malory_dechiffre
   lire_bob annuaire
   cmd ../labo/lvn.py zone-txt $ZONE_BOB bob._lvn bob@bob.test
   recharger_bob
@@ -176,7 +220,7 @@ T8() {
 T9() {
   titre "T9 · INTÉGRITÉ : mail modifié sur le serveur, pied de page d'un relais"
   envoi annuaire "" "sera abîmé"
-  cmd himage bob_mda $LABO/lvn.py alterer "$BOITE/$(dernier)"
+  f=$(dernier); [ -n "$f" ] && cmd himage bob_mda $LABO/lvn.py alterer "$BOITE/$f"
   lire_bob annuaire
   note "envoi via le relais de filtrage, qui ajoute un pied de page au corps"
   envoi annuaire bob@bob.test "via relais" --via relais.thirdservices.test:25
@@ -225,7 +269,7 @@ T12() {
   enregistrer malory_client malory@malory.test
   confirmer malory_client "$CODE" malory@malory.test
   envoi annuaire "" "après vol de clé"
-  cmd himage bob_mda $LABO/lvn.py dechiffrer "$BOITE/$(dernier)" malory@malory.test
+  malory_dechiffre
   note "bob récupère son identité (nouvel enregistrement)"
   enregistrer bob_client bob@bob.test; confirmer bob_client "$CODE"
   note "b) même vol, mais l'annuaire exige aussi un TXT de défi dans la zone de bob"
@@ -233,7 +277,7 @@ T12() {
   enregistrer malory_client malory@malory.test
   confirmer malory_client "$CODE" malory@malory.test
   note "c) bob, lui, administre sa zone : il publie le défi et confirme"
-  enregistrer bob_client bob@bob.test
+  enregistrer bob_client bob@bob.test || return 1
   cmd ../labo/lvn.py zone-valeur $ZONE_BOB bob._lvn-defi "$DEMANDE"
   recharger_bob
   confirmer bob_client "$CODE"
@@ -253,7 +297,8 @@ T13() {
     note "durée d'un envoi complet, mode $m :"
     debut=$(date +%s)
     envoi $m "" "mesure $m" >/dev/null 2>&1
-    note "$(( $(date +%s) - debut )) s ; taille stockée : $(himage bob_mda wc -c "$BOITE/$(dernier)" | awk '{print $1}') octets"
+    f=$(dernier)
+    note "$(( $(date +%s) - debut )) s ; taille stockée : $([ -n "$f" ] && himage bob_mda wc -c "$BOITE/$f" | awk '{print $1}') octets"
   done
 }
 
@@ -264,7 +309,7 @@ principal() {
   case "$1" in
     preparer) preparer ;;
     tout) preparer; for t in $TESTS; do $t; done ;;
-    T*) for t in "$@"; do $t; done ;;
+    T*) verifier_dns; for t in "$@"; do $t; done ;;
     *) sed -n '2,11p' "$0"; exit 1 ;;
   esac
   titre "FIN"
