@@ -73,6 +73,8 @@ Légende : ✅ fait · 🧪 codé et testé hors IMUNES (reste à prouver dans I
 
 ## Le protocole tel qu'implémenté (base de la RFC)
 
+**Spécification détaillée (formats exacts, ABNF, défi, règles, exemples réels, points à trancher) : [SPEC_PROTOCOLE_LVN.md](SPEC_PROTOCOLE_LVN.md).** Résumé :
+
 - **Corps chiffré** : `-----BEGIN LVN MESSAGE-----`, base64 par lignes de 64, `-----END LVN MESSAGE-----`. Bloc = `01 | longueur(2) | RSA-OAEP(clé 32 o) | HMAC-SHA-256(32) | chiffré`.
 - **En-tête** : `X-LVN: v=1; a=rsa2048-oaep-sha256+hmac-sha256; k=<empreinte de la clé du destinataire>`.
 - **Annuaire** : TCP 7070, une ligne `LVN1 <base64>` par sens. Requête JSON `{v, op, id: "lvn:<adresse>", defi, cle_retour, etat, …}` chiffrée pour l'annuaire. Réponse chiffrée pour `cle_retour`, avec le même `defi`. Erreur non chiffrée : `LVN1-ERREUR <texte>`.
@@ -113,5 +115,6 @@ Ce sont des verrous et des impasses trouvés « par notre propre travail », ce 
 ## Journal
 
 - **2 déc.** : cadrage. Fichier de suivi créé. Décisions : RSA, annuaire sur `thirdservice_host_4`, périmètre P1–P6.
+- **4 déc.** : spécification détaillée du protocole écrite pour la RFC (`SPEC_PROTOCOLE_LVN.md`), avec 11 points à trancher.
 - **2 déc.** : développement complet hors IMUNES (RSA, annuaire, P3, P4, P6, faux annuaire), 40 vérifications locales OK. Script `imunes/lvn_tests.sh` et tuto prêts, **non testés dans IMUNES**.
 - **2 déc.** : VM FreeBSD écartée. Le Mac est en ARM, il faudrait FreeBSD arm64 sous UTM, l'interface graphique (X11) pour IMUNES, et reconstruire le système des nœuds avec `named`, `dig` et Python comme sur les PC de l'école. Trop long et risqué avant le 13 décembre. On garde les PC Ensimag.
