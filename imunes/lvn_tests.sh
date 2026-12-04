@@ -87,8 +87,11 @@ verifier_dns() {
 
 # Après une modification de la zone de bob : relancer son serveur, puis attendre la fin du
 # cache du résolveur (5 s, voir dns/resolveur/named.conf). Le résolveur n'est pas relancé.
-recharger_bob() { printf '\n$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)\n'
-                  relancer_dns bob; sleep 6; verifier_dns; }
+# On relance aussi le résolveur : cela vide son cache. Sinon, un nom qui n'existait pas
+# (ex. bob._lvn-defi, demandé par l'annuaire juste avant) peut rester « inexistant » : le
+# résolveur valide DNSSEC et réutilise les enregistrements NSEC en cache (RFC 8198).
+recharger_bob() { printf '\n$ (relance du DNS de bob et du résolveur, pour vider son cache)\n'
+                  relancer_dns bob; relancer_dns resolveur; sleep 3; verifier_dns; }
 
 # P4 : enregistre la clé CLE pour bob@bob.test depuis le nœud NOEUD, avec le code lu dans la boîte
 # de bob (comme bob le ferait en lisant son mail). Affiche tout. Renvoie le code de confirmer.
@@ -291,6 +294,9 @@ T12() {
   enregistrer bob_client bob@bob.test || return 1
   cmd ../labo/lvn.py zone-valeur $ZONE_BOB bob._lvn-defi "$DEMANDE"
   recharger_bob
+  note "ce que voit l'annuaire dans le DNS (résolveur, puis serveur de bob directement) :"
+  cmd himage thirdservice_host_4 dig +short TXT bob._lvn-defi.bob.test
+  cmd himage thirdservice_host_4 dig +short +norec @195.83.24.123 TXT bob._lvn-defi.bob.test
   confirmer bob_client "$CODE"
   cmd ../labo/lvn.py zone-valeur $ZONE_BOB bob._lvn-defi
   recharger_bob

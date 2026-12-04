@@ -117,6 +117,14 @@ Ce sont des verrous et des impasses trouvés « par notre propre travail », ce 
 ## Journal
 
 - **2 déc.** : cadrage. Fichier de suivi créé. Décisions : RSA, annuaire sur `thirdservice_host_4`, périmètre P1–P6.
+- **4 déc.** : **3e passage IMUNES** (09:39), avec le correctif de `confirmer`. Fichiers : `lvn_resultats.txt` (3e bloc), `journal_resultat.txt`. **Tout est valable sauf T12 c.**
+  - T4 : bob s'enregistre (code reçu par mail, confirmé), puis CHERCHER → TROUVE `39f7:cc02:ede0:9c57`.
+  - T5 : chiffré via l'annuaire, bob déchiffre. Avec le TXT piégé, Malory **échoue** à déchiffrer : l'annuaire neutralise l'attaque T2.
+  - T9 : un octet modifié → échec du déchiffrement chez bob. Le pied de page du relais est affiché « NON protégé » et le corps est intact.
+  - T10 : 5.1 chiffré ; cas limite : un vieux logiciel affiche l'armure.
+  - T12 a : Malory vole le code (admin `bob_mda`), son enregistrement remplace la clé de bob et elle déchiffre (V7). Bob récupère ensuite son identité. T12 b : le défi DNS bloque Malory.
+  - Le faux annuaire (T7 b) voit passer une réponse de 969 octets (avec `maj`, hors T13).
+  - **T12 c a échoué** : bob publie `bob._lvn-defi` mais l'annuaire répond « défi DNS absent ». Hypothèse : le résolveur valide DNSSEC, et la requête de T12 b a mis en cache un NXDOMAIN prouvé par NSEC. Il le réutilise (RFC 8198) même après la relance du DNS de bob. Correctif : `recharger_bob` relance aussi le résolveur, ce qui vide son cache, et T12 c affiche ce que voit l'annuaire (`dig` depuis `thirdservice_host_4`). **À refaire : `./lvn_tests.sh T12` seul.** Note pour le bilan : en vrai, un défi DNS doit tenir compte des caches négatifs (même souci qu'avec ACME/Let's Encrypt).
 - **4 déc.** : **2e passage IMUNES**, DNS réparé (`route add default 8.8.8.1`). Fichiers : `lvn_resultats.txt`, `journal_resultats.txt`.
   - **Valables** : T0 (avant : en clair chez bob), T1 (naïf chiffré), T2 (attaque naïve : Malory déchiffre, bob ne peut plus lire), T3 (inconnu → clair), T6 (Malory devine : 3 refus puis demande annulée), T7, T8 (le mail passe en clair ; strict refuse), T10 cas 5.2, 5.3, 5.4, T11, T12 a (V7 : Malory vole le code et déchiffre) et T12 b (défi DNS bloque Malory), T13 (mesures).
   - **Bug du script** : `confirmer` passait un nom de clé vide (`""`) pour bob, d'où `cles/.rsa` introuvable. **Bob n'a jamais été enregistré**, donc T4, T5, T9, T10 5.1 et le cas limite, et T12 c, ont envoyé en clair et ne prouvent rien. Corrigé dans `lvn.py` (un nom vide vaut l'adresse) et dans `lvn_tests.sh`. **À refaire.**
