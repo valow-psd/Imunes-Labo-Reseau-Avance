@@ -412,7 +412,7 @@ def main(args):
         return 0
 
     if cmd == "enregistrer" and len(args) in (2, 3):
-        nom = args[2] if len(args) == 3 else args[1]
+        nom = args[2] if len(args) == 3 and args[2] else args[1]       # nom vide = l'adresse
         cle = charger_cle(nom)
         try:
             # La réponse est chiffrée avec la clé à enregistrer : seul son détenteur peut la lire.
@@ -435,7 +435,7 @@ def main(args):
         return 0
 
     if cmd == "confirmer" and len(args) in (4, 5):
-        nom = args[4] if len(args) == 5 else args[1]
+        nom = args[4] if len(args) == 5 and args[4] else args[1]       # nom vide = l'adresse
         cle = charger_cle(nom)
         try:
             reponse, annuaire, _ = requete("CONFIRMER", {"id": identifiant(args[1]), "demande": args[2],

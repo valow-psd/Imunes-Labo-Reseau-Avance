@@ -68,6 +68,8 @@ Légende : ✅ fait · 🧪 codé et testé hors IMUNES (reste à prouver dans I
 | `imunes/dns/thirdservices/db.thirdservices.test` | + `annuaire IN A 35.233.41.177` (série 2 → 3). |
 | `imunes/dns/bob/db.bob.test` | Modifié par les tests : TXT `bob._lvn` (naïf) et `bob._lvn-defi` (P4). |
 | `imunes/serveurs.sh`, `imunes/journal.sh` | + l'annuaire et le faux annuaire. |
+| `imunes/5MMRAS-TP4.imn` | `dns_resolver` : `8.8.8.8/8` → `8.8.8.8/24`, cohérent avec le routeur (sinon pas de route par défaut, DNS muet). |
+| `imunes/diagnostic_dns.sh` (nouveau) | Diagnostic du DNS du bac à sable, maillon par maillon. |
 | `imunes/lvn_tests.sh` (nouveau) | Tous les tests IMUNES, T0 à T13, résultats dans `imunes/lvn_resultats.txt`. |
 | `tests/test_lvn_local.py` (nouveau) | Les mêmes scénarios hors IMUNES (44 vérifications) : `python3 tests/test_lvn_local.py`. |
 
@@ -115,6 +117,11 @@ Ce sont des verrous et des impasses trouvés « par notre propre travail », ce 
 ## Journal
 
 - **2 déc.** : cadrage. Fichier de suivi créé. Décisions : RSA, annuaire sur `thirdservice_host_4`, périmètre P1–P6.
+- **4 déc.** : **2e passage IMUNES**, DNS réparé (`route add default 8.8.8.1`). Fichiers : `lvn_resultats.txt`, `journal_resultats.txt`.
+  - **Valables** : T0 (avant : en clair chez bob), T1 (naïf chiffré), T2 (attaque naïve : Malory déchiffre, bob ne peut plus lire), T3 (inconnu → clair), T6 (Malory devine : 3 refus puis demande annulée), T7, T8 (le mail passe en clair ; strict refuse), T10 cas 5.2, 5.3, 5.4, T11, T12 a (V7 : Malory vole le code et déchiffre) et T12 b (défi DNS bloque Malory), T13 (mesures).
+  - **Bug du script** : `confirmer` passait un nom de clé vide (`""`) pour bob, d'où `cles/.rsa` introuvable. **Bob n'a jamais été enregistré**, donc T4, T5, T9, T10 5.1 et le cas limite, et T12 c, ont envoyé en clair et ne prouvent rien. Corrigé dans `lvn.py` (un nom vide vaut l'adresse) et dans `lvn_tests.sh`. **À refaire.**
+  - Mesures : annuaire 237–239 ms ; clé de retour personnelle 0 ms et clé jetable 563–1625 ms ; mail stocké 694 octets en clair et 1 235 octets chiffré.
+- **4 déc.** : **cause trouvée** grâce à `imunes/diagnostic_dns.sh` : `dns_resolver` n'a **pas de route par défaut**. La topologie fournie le déclare en `8.8.8.8/8` alors que le routeur est en `8.8.8.1/24`, donc IMUNES ne crée pas la route. Le résolveur ne joint ni la racine (SERVFAIL) ni les clients (timeout). Ma première hypothèse (relance trop rapide de `named`) était fausse. Corrections : `.imn` passé en `/24` ; `lvn_tests.sh` ajoute `route add default 8.8.8.1` si elle manque.
 - **4 déc.** : **1re séance IMUNES** (ensipc605). Le résolveur DNS 8.8.8.8 est resté muet pendant toute la séance. Cause probable : `lancer_named.sh` ne laisse qu'1 s à l'ancien `named` pour s'arrêter, et la préparation relançait le résolveur deux fois de suite. Aucun mail n'a pu partir (« msa.alice.test : nom inconnu dans le DNS »).
   - **Résultats valables** (ne dépendent pas du DNS) : T7 (3 attaques sur l'annuaire), T8 (annuaire injoignable, mode strict), T11 (P6 et refus du retour arrière), coût de la clé jetable, tailles des requêtes.
   - **À refaire** : T0 à T6, T9, T10, T12, T13 (envois).

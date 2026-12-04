@@ -62,10 +62,20 @@ relancer_dns() {        # relancer_dns DOSSIER (root gtld alice bob thirdservice
   himage "$n" sh /tmp/5MMRAS/imunes/dns/lancer_named.sh "$1" < /dev/null
 }
 
+# La topologie d'origine déclarait le résolveur en 8.8.8.8/8 et le routeur en 8.8.8.1/24 :
+# IMUNES ne lui donne alors pas de route par défaut, et il ne joint personne (DNS muet).
+reparer_route_resolveur() {
+  if ! himage dns_resolver netstat -rn -f inet < /dev/null | grep -q '^default'; then
+    note "dns_resolver n'a pas de route par défaut : ajout de « default 8.8.8.1 »"
+    himage dns_resolver route add default 8.8.8.1 < /dev/null
+  fi
+}
+
 dns_repond() { [ "$(himage alice_client dig +short +time=2 +tries=1 mta.bob.test < /dev/null)" = "195.83.24.87" ]; }
 
 # Vérifie que le résolveur répond ; sinon le relance proprement, puis abandonne s'il reste muet.
 verifier_dns() {
+  reparer_route_resolveur
   dns_repond && { note "DNS OK (mta.bob.test -> 195.83.24.87)"; return 0; }
   note "le résolveur 8.8.8.8 ne répond pas : on le relance proprement"
   relancer_dns resolveur; sleep 3
@@ -95,7 +105,8 @@ enregistrer() {
   note "code lu dans la boîte de bob : $CODE"
 }
 confirmer() { if [ -z "$DEMANDE" ]; then note "PROBLÈME : pas de numéro de demande, confirmation sautée"; return 1; fi
-              cmd himage "$1" $LABO/lvn.py confirmer bob@bob.test "$DEMANDE" "$2" "$3"; }
+              if [ -n "$3" ]; then cmd himage "$1" $LABO/lvn.py confirmer bob@bob.test "$DEMANDE" "$2" "$3"
+              else cmd himage "$1" $LABO/lvn.py confirmer bob@bob.test "$DEMANDE" "$2"; fi; }
 
 config_annuaire() { printf '{"exiger_dns": %s}\n' "$1" > ../labo/annuaire_config.json; note "annuaire : exiger_dns=$1"; }
 

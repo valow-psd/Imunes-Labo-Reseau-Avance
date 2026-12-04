@@ -1,0 +1,891 @@
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 11 lignes, sujet : sera abîmé)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : sera abîmé)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : sera abîmé)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°11)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[relais.thirdservices.test] -> 220 relais.thirdservices.test prêt
+[relais.thirdservices.test] <- ehlo poste.alice.test
+[relais.thirdservices.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[relais.thirdservices.test] -> 250-relais.thirdservices.test bonjour
+[relais.thirdservices.test] -> 250 8BITMIME
+[relais.thirdservices.test] <- mail FROM:<alice@alice.test>
+[relais.thirdservices.test] -> 250 OK
+[relais.thirdservices.test] <- rcpt TO:<bob@bob.test>
+[relais.thirdservices.test] -> 250 OK
+[relais.thirdservices.test] <- data
+[relais.thirdservices.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[relais.thirdservices.test] <- (le message : 8 lignes, sujet : via relais)
+[relais.thirdservices.test] pied de page ajouté au message
+[relais.thirdservices.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo relais.thirdservices.test
+[mta.bob.test] connexion de 35.233.41.8, qui se présente comme « relais.thirdservices.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : via relais)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : via relais)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°12)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[relais.thirdservices.test] mta.bob.test a accepté le mail
+[relais.thirdservices.test] -> 250 OK
+[relais.thirdservices.test] <- quit
+[relais.thirdservices.test] -> 221 au revoir
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 8 lignes, sujet : cas 5.1)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 11 lignes, sujet : cas 5.1)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : cas 5.1)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : cas 5.1)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°13)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:carol@bob.test -> INCONNU
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<carol@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 8 lignes, sujet : cas 5.2)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<carol@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 11 lignes, sujet : cas 5.2)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<carol@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : cas 5.2)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<carol@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : cas 5.2)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- quit
+[mda.bob.test] déposé dans la boîte de carol@bob.test (message n°1)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 8 lignes, sujet : cas 5.3)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 11 lignes, sujet : cas 5.3)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : cas 5.3)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : cas 5.3)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- quit
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°14)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 8 lignes, sujet : cas 5.4)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 11 lignes, sujet : cas 5.4)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : cas 5.4)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : cas 5.4)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°15)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 8 lignes, sujet : cas limite)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 11 lignes, sujet : cas limite)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : cas limite)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : cas limite)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°16)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] le client n'a pas la dernière liste d'annuaires : version 2 jointe à la réponse
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> INCONNU
+[annuaire.thirdservices.test] le client n'a pas la dernière liste d'annuaires : version 1 jointe à la réponse
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1581 octets, chiffrée)
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo annuaire.thirdservices.test
+[annuaire.thirdservices.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] connexion de 35.233.41.177, qui se présente comme « annuaire.thirdservices.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 11 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 14 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°17)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[annuaire.thirdservices.test] mta.bob.test a accepté le mail
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : demande by4ecbnd5ac4ng2r, clé 7834:bd6c:f3e2:1155, code envoyé par mail
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1173 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : ENREGISTRÉE (clé 7834:bd6c:f3e2:1155)
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> TROUVE (clé 7834:bd6c:f3e2:1155)
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 17 lignes, sujet : après vol de clé)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 20 lignes, sujet : après vol de clé)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 23 lignes, sujet : après vol de clé)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 26 lignes, sujet : après vol de clé)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- quit
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°18)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[annuaire.thirdservices.test] <- requête de 195.83.24.194 (1581 octets, chiffrée)
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo annuaire.thirdservices.test
+[annuaire.thirdservices.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] connexion de 35.233.41.177, qui se présente comme « annuaire.thirdservices.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 11 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 14 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°19)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[annuaire.thirdservices.test] mta.bob.test a accepté le mail
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : demande iphfyshv73fcpaue, clé 517a:0632:9f99:b001, code envoyé par mail
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1581 octets, chiffrée)
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo annuaire.thirdservices.test
+[annuaire.thirdservices.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] connexion de 35.233.41.177, qui se présente comme « annuaire.thirdservices.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 11 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 14 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°20)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[annuaire.thirdservices.test] mta.bob.test a accepté le mail
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : demande lm6ls2zxqfqkyiun, clé 7834:bd6c:f3e2:1155, code envoyé par mail
+[annuaire.thirdservices.test] <- requête de 6.6.6.6 (1173 octets, chiffrée)
+[annuaire.thirdservices.test] CONFIRMER lvn:bob@bob.test : défi DNS absent de bob._lvn-defi.bob.test
+[annuaire.thirdservices.test] <- requête de 195.83.24.194 (1581 octets, chiffrée)
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo annuaire.thirdservices.test
+[mta.bob.test] connexion de 35.233.41.177, qui se présente comme « annuaire.thirdservices.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[annuaire.thirdservices.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 11 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<annuaire@thirdservices.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 14 lignes, sujet : [LVN] Code de confirmation de votre cle publique)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°21)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[annuaire.thirdservices.test] mta.bob.test a accepté le mail
+[annuaire.thirdservices.test] ENREGISTRER lvn:bob@bob.test : demande f3zqueoziyvm5pop, clé 517a:0632:9f99:b001, code envoyé par mail
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> TROUVE (clé 7834:bd6c:f3e2:1155)
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> TROUVE (clé 7834:bd6c:f3e2:1155)
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> TROUVE (clé 7834:bd6c:f3e2:1155)
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 17 lignes, sujet : clé de retour jetable)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 20 lignes, sujet : clé de retour jetable)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 23 lignes, sujet : clé de retour jetable)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 26 lignes, sujet : clé de retour jetable)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°22)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 8 lignes, sujet : mesure aucun)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 11 lignes, sujet : mesure aucun)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 14 lignes, sujet : mesure aucun)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 17 lignes, sujet : mesure aucun)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°23)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir
+[annuaire.thirdservices.test] <- requête de 129.88.46.2 (1109 octets, chiffrée)
+[annuaire.thirdservices.test] CHERCHER lvn:bob@bob.test -> TROUVE (clé 7834:bd6c:f3e2:1155)
+[msa.alice.test] -> 220 msa.alice.test prêt
+[msa.alice.test] <- ehlo poste.alice.test
+[msa.alice.test] connexion de 129.88.46.2, qui se présente comme « poste.alice.test »
+[msa.alice.test] -> 250-msa.alice.test bonjour
+[msa.alice.test] -> 250 8BITMIME
+[msa.alice.test] <- mail FROM:<alice@alice.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- rcpt TO:<bob@bob.test>
+[msa.alice.test] -> 250 OK
+[msa.alice.test] <- data
+[msa.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[msa.alice.test] <- (le message : 17 lignes, sujet : mesure annuaire)
+[msa.alice.test] connexion à mta.alice.test (129.88.46.30), port 25
+[mta.alice.test] -> 220 mta.alice.test prêt
+[mta.alice.test] <- ehlo msa.alice.test
+[mta.alice.test] connexion de 129.88.46.14, qui se présente comme « msa.alice.test »
+[mta.alice.test] -> 250-mta.alice.test bonjour
+[mta.alice.test] -> 250 8BITMIME
+[mta.alice.test] <- mail FROM:<alice@alice.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- rcpt TO:<bob@bob.test>
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- data
+[mta.alice.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.alice.test] <- (le message : 20 lignes, sujet : mesure annuaire)
+[mta.alice.test] le MX de bob.test est mta.bob.test
+[mta.alice.test] connexion à mta.bob.test (195.83.24.87), port 25
+[mta.bob.test] -> 220 mta.bob.test prêt
+[mta.bob.test] <- ehlo mta.alice.test
+[mta.bob.test] connexion de 129.88.46.30, qui se présente comme « mta.alice.test »
+[mta.bob.test] -> 250-mta.bob.test bonjour
+[mta.bob.test] -> 250 8BITMIME
+[mta.bob.test] <- mail FROM:<alice@alice.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- rcpt TO:<bob@bob.test>
+[mta.bob.test] -> 250 OK
+[mta.bob.test] <- data
+[mta.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mta.bob.test] <- (le message : 23 lignes, sujet : mesure annuaire)
+[mta.bob.test] connexion à mda.bob.test (195.83.24.178), port 25
+[mda.bob.test] -> 220 mda.bob.test prêt
+[mda.bob.test] <- ehlo mta.bob.test
+[mda.bob.test] connexion de 195.83.24.87, qui se présente comme « mta.bob.test »
+[mda.bob.test] -> 250-mda.bob.test bonjour
+[mda.bob.test] -> 250 8BITMIME
+[mda.bob.test] <- mail FROM:<alice@alice.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- rcpt TO:<bob@bob.test>
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- data
+[mda.bob.test] -> 354 envoyez le message, terminé par une ligne contenant un seul point
+[mda.bob.test] <- (le message : 26 lignes, sujet : mesure annuaire)
+[mta.bob.test] mda.bob.test a accepté le mail
+[mta.bob.test] -> 250 OK
+[mda.bob.test] déposé dans la boîte de bob@bob.test (message n°24)
+[mda.bob.test] -> 250 OK
+[mda.bob.test] <- quit
+[mda.bob.test] -> 221 au revoir
+[msa.alice.test] mta.alice.test a accepté le mail
+[msa.alice.test] -> 250 OK
+[mta.alice.test] mta.bob.test a accepté le mail
+[mta.alice.test] -> 250 OK
+[mta.alice.test] <- quit
+[mta.alice.test] -> 221 au revoir
+[mta.bob.test] <- quit
+[mta.bob.test] -> 221 au revoir
+[msa.alice.test] <- quit
+[msa.alice.test] -> 221 au revoir

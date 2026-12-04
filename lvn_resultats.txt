@@ -1,46 +1,42 @@
-### lvn_tests.sh preparer — Fri Dec  4 08:33:56 CET 2026
+### lvn_tests.sh preparer — Fri Dec  4 09:23:56 CET 2026
 
 
 ==================== PRÉPARATION ====================
 
 $ ../labo/lvn.py nouvelle-cle alice@alice.test
 Clé privée : cles/alice@alice.test.rsa (elle ne quitte jamais le poste)
-Empreinte  : 8d50:29c5:285a:2f2f
+Empreinte  : 3b90:0b9b:e80f:eb94
 Clé publique :
-pUSutosu6ARHE29//3aVfLy8PAxHe5t/G7gOuztHF08IYRcN9Jp+sh7N4/fQsEa5Gu2PZmDDtEa+w4WCVc6UM+PTXdtPS16zge9C8fRMYupR5TjKauUsg6pLZ2q6CxBysgQ43hw0M0a3sYedQTfTfFto/UemJyYamf8qAqPUIjTr8qyL3ZO5dzLb3VAFH5JRHD8MrRXxMKdDZcDz11kMchjnigGtkSqNvep5HBWdM304kSq7ww20q7JuRhSrwQgrTNS6QrWVoUWi/esd8wfafJsT8hJzr7eUTzssV0uApaORx/3DssY7QBcJrHrRBqJMRQVVQ7yF3KV96EMdOGR4cQ==
+v78lt1A65HYW3cCp6nPFJJORWse1qSa4I0QhTeWyybFNARY8XtJZU6Ii4mqf+RFY9zzUk+XqYefYPrSQfdU7XUPx5MkMlKl8r/mbq5NWHcVpma9jmaGNbW4zUk9su77DYkHmclUfZGEg/XoW1h7VaAs1iCAh1ZL3/K993YG/cfHlOUIbwm63ALYi18Tkju02f8EnlqS8FV3FMbBgDeVpNegUoUSsoHz6ymIAJu097893nUh2wsyczRC/e5zkvbvusLyY/wIAU/MWMTJGFAY1euz3mRz2QetChIXcPZgkEqtrvA01n4RPN0Sjy0gMfugwQbqhIDXWJNXM8srqLp+F3w==
 
 $ ../labo/lvn.py nouvelle-cle bob@bob.test
 Clé privée : cles/bob@bob.test.rsa (elle ne quitte jamais le poste)
-Empreinte  : 71e9:60dd:9ad4:d309
+Empreinte  : 517a:0632:9f99:b001
 Clé publique :
-p/dxubeBLI3xVCeB7WEl7Y2qRg1rLQqwkgf7DD5FvYhboZfVukW79S6HI9a/axCVcjuNXWf2kxBMRjP8NjfqrkmKo9hMamQwgi1uAk7cwyxqDIuCUoEcyt5CDW1eoGZHT/FkM/XSwhI6yDgrhZic1xyR5Wo6TNFbwqPRhiX5H+JpCi1nS0Syhzya8iaOukTvSswOcCy0WbvIhWTgyBpIiIu4Ee6d4uIeJVnpNCH8Vb9E4TVleSNQeWATBYo12vwEKkyMTmcr9CEmibBOilOukMr7hYLRYmezVTM97YCm1wKMnHCHMTBQJX0pxigZEQUdn0jbCFmycImiIIJ3xfIBXw==
+uRDvVmxge0AYd4QyI9NHLSw0GB9O6lup6gtBVv9j6tnEu918vxbD4syOdgXppTMz6tpPl38jDrVaU8OW5gUYVkqrHDFaDAQKZHuTxOxl7tuaHwMNV06wjqhVImRhcTU9m+BC0odjWMIKuUSrA5steLokn1v/THRtfHcak5cZF7NPgLUr7qWb3eaM7CYNgeOzXPp7uJq+/hH9ur9NEAiOA+pVGa9AoBjxkH0UQPzjm2xKTCtGSf6u14r+YuCOy8tmtEiXmL9BesbkChjxvwN1DrIPi5M8ERp1UWVeWduWFSGOnIi+XRgoufc563SCJhW2xv+iUBwmAf3fgzXoXlD4jw==
 
 $ ../labo/lvn.py nouvelle-cle malory@malory.test
 Clé privée : cles/malory@malory.test.rsa (elle ne quitte jamais le poste)
-Empreinte  : 1dab:2920:bc4a:a616
+Empreinte  : 7834:bd6c:f3e2:1155
 Clé publique :
-xMVpb/7wpc8PIqrPZ75joZp+FjBJPjx7CPO5+Nhu6X6twzujk9xVmibkDjrzwEF7kHDr5j1zYsFIj9VCBajw8f8r689WY/r6rKiO2DQDIgnpGunwrBr3EKt2DKvQhbR7LZ5pB3zWHEuNX5EaUTSQbQ9LUwMqYes0zeiTFWpi+MJfBvtpGN7EfM3zKH4CpohUV/ptR3UEZbFq+CdZ+/rtBpNCOOvXhFDvnT14RZjU+G4Dn+dsEe+S8WAqfgiK2/ASmafxP9NKwKYl+uSAR5hlAxpGv3Xv0YnhHYLNcCyBZeGk8r91Jy1n3cCHSUoTuM8yPQaTycNpocIe4pBRvary+w==
+pX+mnll8u1jo+iokGsTH1Pdqhoyyj+RobZ2D99X6wzZJ2oPXnEGL3/NgM2vBPBaUdZiKDVMv4atUcdi3blsFl8qP7BPd9gecwZw3N0kVLGdzqZExEtSvloS+Wc95xyH3JDzGywIDB8n1RCyTQnbuQBG9cHrbl1bUfaTIXxvLGsRs7TmrOGugPPXRLTkX2xW7xP0P93dx0FUBfkxcnLtT/kjrHrNDL/tvAMzt/pHMmfaZNkx8glfL/8vjSZQ/IoMC8b7SmtcQB2tT9pE9/ROYRIJS6pUBUG0QYXbHfYgSpePK03sc+ywncJ0Na4Zu6D4zRvE3hssSntsi1ZqkoIc08Q==
 
 $ ../labo/lvn.py nouvelle-cle-annuaire
-Clé de l'annuaire : cles/annuaire.thirdservices.test.rsa (empreinte 3712:bea2:6b8a:9134)
+Clé de l'annuaire : cles/annuaire.thirdservices.test.rsa (empreinte f51f:58e4:ee00:92fa)
 Liste de confiance « écrite en dur » : labo/lvn_annuaires.json
 État publié par l'annuaire (P6)     : labo/annuaire_publie.json
 >>> annuaire : exiger_dns=false
 >>> solution naïve : clé de bob publiée en TXT dans sa zone
 
 $ ../labo/lvn.py zone-txt dns/bob/db.bob.test bob._lvn bob@bob.test
-✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (71e9:60dd:9ad4:d309)
+✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (517a:0632:9f99:b001)
 
 $ ../labo/lvn.py zone-valeur dns/bob/db.bob.test bob._lvn-defi
 ✓ dns/bob/db.bob.test : bob._lvn-defi retiré
-
-$ ./recharger_dns.sh bob
 ✓ DNS bob démarré
-✓ DNS resolveur démarré
-
-$ ./recharger_dns.sh thirdservices
 ✓ DNS thirdservices démarré
 ✓ DNS resolveur démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
 >>> remise à zéro : clés enregistrées dans l'annuaire, mises à jour reçues par alice
 
 $ ./serveurs.sh
@@ -55,23 +51,19 @@ $ ./serveurs.sh
 Pour suivre ce que font les serveurs : ./journal.sh
 
 $ himage alice_client dig +short annuaire.thirdservices.test
-;; communications error to 8.8.8.8#53: timed out
-;; communications error to 8.8.8.8#53: timed out
-;; communications error to 8.8.8.8#53: timed out
-;; no servers could be reached
+35.233.41.177
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py cle-dns bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-bob._lvn.bob.test : aucune clé
+bob._lvn.bob.test : clé 517a:0632:9f99:b001
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py annuaires
-version 1 (empreinte eff9bc5b82c7afe1…)
-  annuaire.thirdservices.test      35.233.41.177:7070  clé 3712:bea2:6b8a:9134
+version 1 (empreinte 7d9dee849c53c877…)
+  annuaire.thirdservices.test      35.233.41.177:7070  clé f51f:58e4:ee00:92fa
 
 
 ==================== FIN ====================
 Journal des serveurs : ./journal.sh — résultats ajoutés à imunes/lvn_resultats.txt
-### lvn_tests.sh tout — Fri Dec  4 08:36:04 CET 2026
+### lvn_tests.sh tout — Fri Dec  4 09:25:35 CET 2026
 
 
 ==================== PRÉPARATION ====================
@@ -79,18 +71,14 @@ Journal des serveurs : ./journal.sh — résultats ajoutés à imunes/lvn_result
 >>> solution naïve : clé de bob publiée en TXT dans sa zone
 
 $ ../labo/lvn.py zone-txt dns/bob/db.bob.test bob._lvn bob@bob.test
-✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (71e9:60dd:9ad4:d309)
+✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (517a:0632:9f99:b001)
 
 $ ../labo/lvn.py zone-valeur dns/bob/db.bob.test bob._lvn-defi
 ✓ dns/bob/db.bob.test : bob._lvn-defi retiré
-
-$ ./recharger_dns.sh bob
 ✓ DNS bob démarré
-✓ DNS resolveur démarré
-
-$ ./recharger_dns.sh thirdservices
 ✓ DNS thirdservices démarré
 ✓ DNS resolveur démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
 >>> remise à zéro : clés enregistrées dans l'annuaire, mises à jour reçues par alice
 
 $ ./serveurs.sh
@@ -105,128 +93,251 @@ $ ./serveurs.sh
 Pour suivre ce que font les serveurs : ./journal.sh
 
 $ himage alice_client dig +short annuaire.thirdservices.test
-;; communications error to 8.8.8.8#53: timed out
-;; communications error to 8.8.8.8#53: timed out
-;; communications error to 8.8.8.8#53: timed out
-;; no servers could be reached
+35.233.41.177
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py cle-dns bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-bob._lvn.bob.test : aucune clé
+bob._lvn.bob.test : clé 517a:0632:9f99:b001
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py annuaires
-version 1 (empreinte eff9bc5b82c7afe1…)
-  annuaire.thirdservices.test      35.233.41.177:7070  clé 3712:bea2:6b8a:9134
+version 1 (empreinte 7d9dee849c53c877…)
+  annuaire.thirdservices.test      35.233.41.177:7070  clé f51f:58e4:ee00:92fa
 
 
 ==================== T0 · SANS MÉCANISME : la faille (V1) ====================
 
 $ himage alice_client env LVN_MODE=aucun /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet Confidentiel (aucun) --corps Mon mot de passe est hunter2 --via msa.alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
-$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/
-cat: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/001.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:01 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:00 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:00 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:00 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (aucun)
+Date: Fri, 04 Dec 2026 08:26:00 +0000
+Message-ID: <179637276017.44605.6714159034308476584@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 
 $ himage bob_client env LVN_MODE=aucun /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:01 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:00 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:00 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:00 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (aucun)
+Date: Fri, 04 Dec 2026 08:26:00 +0000
+Message-ID: <179637276017.44605.6714159034308476584@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 
 
 ==================== T1 · SOLUTION NAÏVE : clé de bob dans un TXT de sa zone ====================
 
 $ himage alice_client dig +short TXT bob._lvn.bob.test
-;; communications error to 8.8.8.8#53: timed out
-;; communications error to 8.8.8.8#53: timed out
-;; communications error to 8.8.8.8#53: timed out
-;; no servers could be reached
+"v=LVN1; k=rsa; p=uRDvVmxge0AYd4QyI9NHLSw0GB9O6lup6gtBVv9j6tnEu918vxbD4syOdgXppTMz6tpPl38jDrVaU8OW5gUYVkqrHDFaDAQKZHuTxOxl7tuaHwMNV06wjqhVImRhcTU9m+BC0odjWMIKuUSrA5steLokn1v/THRtfHcak5cZF7NPgLUr7qWb3ea" "M7CYNgeOzXPp7uJq+/hH9ur9NEAiOA+pVGa9AoBjxkH0UQPzjm2xKTCtGSf6u14r+YuCOy8tmtEiXmL9BesbkChjxvwN1DrIPi5M8ERp1UWVeWduWFSGOnIi+XRgoufc563SCJhW2xv+iUBwmAf3fgzXoXlD4jw=="
 
 $ himage alice_client env LVN_MODE=dns /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet Confidentiel (dns) --corps Mon mot de passe est hunter2 --via msa.alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-[LVN] pas de clé pour bob@bob.test (DNS (bob._lvn.bob.test)) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
+[LVN] clé de bob@bob.test trouvée via DNS (bob._lvn.bob.test), empreinte 517a:0632:9f99:b001 : corps chiffré
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
-$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/
-cat: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/002.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+X-LVN: v=1; a=rsa2048-oaep-sha256+hmac-sha256; k=517a:0632:9f99:b001
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (dns)
+Date: Fri, 04 Dec 2026 08:26:02 +0000
+Message-ID: <179637276217.44718.12571325575586323454@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+-----BEGIN LVN MESSAGE-----
+AQEAJL/zvdvjzWo5j32pTeKmBOOYtV2mi7G8/YzLAKpVPopt9bHy74VO6uYta/4w
+BnY9D491icoUbQpz5uBjSjyi9aDv5dAmdnJOmn340jpJq9Gj5Fzgo9z0tVFx8Ikx
+Tm7qEGXpOxsK64MKP1F87xXc6NTTScHiNk9BeFTSupimfo+yLjhikfxDy0fVl5gh
+p5RrcJoiL6i57kK7Tfh9qDu96fGe5aMkIWRcVL6eZ/OT9m9hugaP6kYh3hpLiTI5
+4CqZqwZxF0/EKZYul5tp40XUQyBTFsdweEN17tg3kmlJE1Z7VEQ9J6NDoVf7jcf2
+fhN+aa/Mkwn+GGoCkl9PVDSIGjmDdA7mPyN4x+0VVE+SOd/88SHY54kIAbhodoMw
+UjuLw5KtEH7nTuaYQ/AbhDMwWVtkkIlclGY7EZRntQ==
+-----END LVN MESSAGE-----
 >>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
 
 $ himage bob_client env LVN_MODE=dns /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+X-LVN-Resultat: déchiffré avec la clé de bob@bob.test, intégrité vérifiée
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:02 +0000
+X-LVN: v=1; a=rsa2048-oaep-sha256+hmac-sha256; k=517a:0632:9f99:b001
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (dns)
+Date: Fri, 04 Dec 2026 08:26:02 +0000
+Message-ID: <179637276217.44718.12571325575586323454@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 
 
 ==================== T2 · ATTAQUE SUR LA SOLUTION NAÏVE : l'administrateur de la zone de bob publie la clé de Malory ====================
 
 $ ../labo/lvn.py zone-txt dns/bob/db.bob.test bob._lvn malory@malory.test
-✓ dns/bob/db.bob.test : bob._lvn -> clé de malory@malory.test (1dab:2920:bc4a:a616)
+✓ dns/bob/db.bob.test : bob._lvn -> clé de malory@malory.test (7834:bd6c:f3e2:1155)
+
+$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)
+✓ DNS bob démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py cle-dns bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-bob._lvn.bob.test : aucune clé
+bob._lvn.bob.test : clé 7834:bd6c:f3e2:1155
 
 $ himage alice_client env LVN_MODE=dns /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet Confidentiel (dns) --corps Mon mot de passe est hunter2 --via msa.alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-[LVN] pas de clé pour bob@bob.test (DNS (bob._lvn.bob.test)) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
+[LVN] clé de bob@bob.test trouvée via DNS (bob._lvn.bob.test), empreinte 7834:bd6c:f3e2:1155 : corps chiffré
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 >>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
 >>> Malory (ou l'admin du serveur de bob, de mèche avec elle) déchiffre la copie stockée :
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
 
-$ himage bob_mda /tmp/5MMRAS/labo/lvn.py dechiffrer /var/5MMRAS/boites/bob.test/bob/ malory@malory.test
-Traceback (most recent call last):
-  File "/tmp/5MMRAS/labo/lvn.py", line 485, in <module>
-    sys.exit(main(sys.argv[1:]))
-             ^^^^^^^^^^^^^^^^^^
-  File "/tmp/5MMRAS/labo/lvn.py", line 461, in main
-    with open(args[1], "rb") as f:
-         ^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/var/5MMRAS/boites/bob.test/bob/'
+$ himage bob_mda /tmp/5MMRAS/labo/lvn.py dechiffrer /var/5MMRAS/boites/bob.test/bob/003.eml malory@malory.test
+✓ DÉCHIFFRÉ avec la clé de malory@malory.test :
+Mon mot de passe est hunter2
 >>> et bob ne peut plus lire son propre mail :
 
 $ himage bob_client env LVN_MODE=dns /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+X-LVN-Resultat: ÉCHEC du déchiffrement : déchiffrement RSA impossible (mauvaise clé, ou bloc modifié)
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:12 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:12 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:12 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:12 +0000
+X-LVN: v=1; a=rsa2048-oaep-sha256+hmac-sha256; k=7834:bd6c:f3e2:1155
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (dns)
+Date: Fri, 04 Dec 2026 08:26:11 +0000
+Message-ID: <179637277180.44897.16866372471054923186@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+-----BEGIN LVN MESSAGE-----
+AQEAjcNg+Sw1zdpWWJTszHiO7nRB8uUd4liDTwFY7sh0vB1rz9tXDyAsyBhW5XGO
+oPT03V0qvUONjC/d6/9Djz0G0z0FAb5Phtjw7IFHCOQONzRjHZ+WTRz7N3lrqOYu
+svoDnkMqMxAjPEC+kO3ScVPKp3L3NAI5aDa+vayKJpNaeZ3KgKmjZmO1un5VfD6O
+LstxZy4UsVbUy7yG+JPHl4n7X5IGlrQU0RPCPsDZkf1HlFIdggSPf+gRcxxVMdys
+Oa8boQo6JfFijoawS++HqRiz9BiTeQq86rpLSIb9eZnXA5/ZWcZzkr+ZhwOwGaxp
+9ICxxQcKMT/yO5jfhy10hgl1xV81W20pzm3cCPVosVHf8rZtirItIFsElQvJtcLa
+400GESoT+ZI/TL4aXPRtom+2JSuaeUkXRQKhcBu00w==
+-----END LVN MESSAGE-----
+
 >>> remise en place de la vraie clé de bob dans le DNS
 
 $ ../labo/lvn.py zone-txt dns/bob/db.bob.test bob._lvn bob@bob.test
-✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (71e9:60dd:9ad4:d309)
+✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (517a:0632:9f99:b001)
+
+$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)
+✓ DNS bob démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
 
 
 ==================== T3 · ANNUAIRE : bob n'est pas encore enregistré (cas 5.2) ====================
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py chercher bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-clé de retour : clé jetable (pas de clé personnelle) (prête en 1207 ms)
-annuaire annuaire.thirdservices.test, réponse authentifiée en 3453 ms
+clé de retour : clé jetable (pas de clé personnelle) (prête en 875 ms)
+annuaire annuaire.thirdservices.test, réponse authentifiée en 239 ms
 statut : INCONNU
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet Confidentiel (annuaire) --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 
 
 ==================== T4 · P4 : bob enregistre sa clé (code envoyé par mail) ====================
 
 $ himage bob_client /tmp/5MMRAS/labo/lvn.py enregistrer bob@bob.test bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : impossible d'envoyer le code par mail : pas de MX pour bob.test
->>> pas de numéro de demande
+demande n° otwgbu2nbmbyvpx2 enregistrée par annuaire.thirdservices.test (clé 517a:0632:9f99:b001)
+un code a été envoyé par mail à bob@bob.test
+pour terminer : lvn.py confirmer bob@bob.test otwgbu2nbmbyvpx2 CODE
+>>> le mail de l'annuaire, tel que stocké dans la boîte de bob :
 
-$ himage bob_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test   
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/005.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:23 +0000
+Received: from annuaire.thirdservices.test ([35.233.41.177])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:23 +0000
+From: annuaire@thirdservices.test
+To: bob@bob.test
+Subject: [LVN] Code de confirmation de votre cle publique
+Content-Type: text/plain; charset=utf-8
+
+Quelqu'un (vous ?) demande a enregistrer une cle publique pour bob@bob.test.
+Empreinte de la cle : 517a:0632:9f99:b001
+Demande : otwgbu2nbmbyvpx2
+Code LVN : 10721675
+
+Si ce n'est pas vous, ignorez ce message : sans ce code, la cle ne sera pas enregistree.
+>>> code lu dans la boîte de bob : 10721675
+
+$ himage bob_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test otwgbu2nbmbyvpx2 10721675 
 Traceback (most recent call last):
   File "/tmp/5MMRAS/labo/lvn.py", line 485, in <module>
     sys.exit(main(sys.argv[1:]))
@@ -240,9 +351,8 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: '/tmp/5MMRAS/labo/cles/.rsa'
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py chercher bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-clé de retour : clé jetable (pas de clé personnelle) (prête en 421 ms)
-annuaire annuaire.thirdservices.test, réponse authentifiée en 3452 ms
+clé de retour : clé jetable (pas de clé personnelle) (prête en 1625 ms)
+annuaire annuaire.thirdservices.test, réponse authentifiée en 237 ms
 statut : INCONNU
 
 
@@ -250,77 +360,130 @@ statut : INCONNU
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet Confidentiel (annuaire) --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
-$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/
-cat: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/006.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:27 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:26 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:26 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:26 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (annuaire)
+Date: Fri, 04 Dec 2026 08:26:26 +0000
+Message-ID: <179637278662.45234.12147860898992432179@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 
 $ himage bob_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:27 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:26 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:26 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:26 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (annuaire)
+Date: Fri, 04 Dec 2026 08:26:26 +0000
+Message-ID: <179637278662.45234.12147860898992432179@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 >>> même attaque qu'en T2 : l'admin de la zone de bob y met la clé de Malory
 
 $ ../labo/lvn.py zone-txt dns/bob/db.bob.test bob._lvn malory@malory.test
-✓ dns/bob/db.bob.test : bob._lvn -> clé de malory@malory.test (1dab:2920:bc4a:a616)
+✓ dns/bob/db.bob.test : bob._lvn -> clé de malory@malory.test (7834:bd6c:f3e2:1155)
+
+$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)
+✓ DNS bob démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet Confidentiel (annuaire, TXT piégé) --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
-$ himage bob_mda /tmp/5MMRAS/labo/lvn.py dechiffrer /var/5MMRAS/boites/bob.test/bob/ malory@malory.test
-Traceback (most recent call last):
-  File "/tmp/5MMRAS/labo/lvn.py", line 485, in <module>
-    sys.exit(main(sys.argv[1:]))
-             ^^^^^^^^^^^^^^^^^^
-  File "/tmp/5MMRAS/labo/lvn.py", line 461, in main
-    with open(args[1], "rb") as f:
-         ^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/var/5MMRAS/boites/bob.test/bob/'
+$ himage bob_mda /tmp/5MMRAS/labo/lvn.py dechiffrer /var/5MMRAS/boites/bob.test/bob/007.eml malory@malory.test
+ce mail n'est pas chiffré : son corps se lit directement :
+Mon mot de passe est hunter2
 
 $ himage bob_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:36 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:36 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:36 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:36 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: Confidentiel (annuaire, TXT piégé)
+Date: Fri, 04 Dec 2026 08:26:35 +0000
+Message-ID: <179637279593.45395.15476483011344182118@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 
 $ ../labo/lvn.py zone-txt dns/bob/db.bob.test bob._lvn bob@bob.test
-✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (71e9:60dd:9ad4:d309)
+✓ dns/bob/db.bob.test : bob._lvn -> clé de bob@bob.test (517a:0632:9f99:b001)
+
+$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)
+✓ DNS bob démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
 
 
 ==================== T6 · P4 : Malory tente d'enregistrer SA clé au nom de bob ====================
 
 $ himage malory_client /tmp/5MMRAS/labo/lvn.py enregistrer bob@bob.test malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : impossible d'envoyer le code par mail : pas de MX pour bob.test
+demande n° vnyjrnk33lfwnxtp enregistrée par annuaire.thirdservices.test (clé 7834:bd6c:f3e2:1155)
+un code a été envoyé par mail à bob@bob.test
+pour terminer : lvn.py confirmer bob@bob.test vnyjrnk33lfwnxtp CODE malory@malory.test
 >>> Malory n'a pas reçu le code (il est parti chez bob) : elle devine
 
-$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test  00000000 malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : demande inconnue ou expirée
+$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test vnyjrnk33lfwnxtp 00000000 malory@malory.test
+✗ refusé par annuaire.thirdservices.test : code faux
 
-$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test  12345678 malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : demande inconnue ou expirée
+$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test vnyjrnk33lfwnxtp 12345678 malory@malory.test
+✗ refusé par annuaire.thirdservices.test : code faux
 
-$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test  99999999 malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : demande inconnue ou expirée
+$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test vnyjrnk33lfwnxtp 99999999 malory@malory.test
+✗ refusé par annuaire.thirdservices.test : code faux
 
-$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test  11111111 malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
+$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test vnyjrnk33lfwnxtp 11111111 malory@malory.test
 ✗ refusé par annuaire.thirdservices.test : demande inconnue ou expirée
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py chercher bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-clé de retour : clé jetable (pas de clé personnelle) (prête en 1216 ms)
-annuaire annuaire.thirdservices.test, réponse authentifiée en 3444 ms
+clé de retour : clé jetable (pas de clé personnelle) (prête en 563 ms)
+annuaire annuaire.thirdservices.test, réponse authentifiée en 238 ms
 statut : INCONNU
 
 
@@ -335,11 +498,10 @@ $ himage alice_client env LVN_MODE=annuaire LVN_ANNUAIRE=6.6.66.6:7070 /tmp/5MMR
 $ himage alice_client env LVN_MODE=annuaire LVN_ANNUAIRE=6.6.66.6:7071 /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet MITM espion --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 >>> c) relais qui modifie la réponse
 
 $ himage alice_client env LVN_MODE=annuaire LVN_ANNUAIRE=6.6.66.6:7072 /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet MITM modif --corps Mon mot de passe est hunter2 --via msa.alice.test
@@ -353,10 +515,10 @@ $ himage malory_host tail -n 12 /var/5MMRAS/serveur.log
 [faux-annuaire.malory.test] port 7072 : modifier
 [faux-annuaire.malory.test] <- 129.88.46.2, port 7070 (forger)
 [faux-annuaire.malory.test] requête illisible pour Malory (déchiffrement RSA impossible (mauvaise clé, ou bloc modifié))
-[faux-annuaire.malory.test] réponse forgée : TROUVE avec la clé de Malory (1dab:2920:bc4a:a616)
+[faux-annuaire.malory.test] réponse forgée : TROUVE avec la clé de Malory (7834:bd6c:f3e2:1155)
 [faux-annuaire.malory.test] <- 129.88.46.2, port 7071 (espionner)
-[faux-annuaire.malory.test] requête vue en transit : LVN1 AQEAGXa3MlvqOXrNUxfit5MMNfUOqPu9UMnd06hE+Ql8bMMYtUwQ2Ns… (1109 octets, rien de lisible)
-[faux-annuaire.malory.test] réponse vue en transit : LVN1 AQEAlplS5SVIrcResvGnmSu9amMAaaP/Ttn8cwyi9paAK7bGApLlGPo… (501 octets, rien de lisible)
+[faux-annuaire.malory.test] requête vue en transit : LVN1 AQEAIVQNmEuRoxPr30vzLHJkAJJOfpLjjR7IrxMSfGjtAB9IXfU6F4R… (1109 octets, rien de lisible)
+[faux-annuaire.malory.test] réponse vue en transit : LVN1 AQEAIXuRFzsJvHDzjB1LFAtNnzWoX+D1zehQ/7oZ9vU9gqJkzhtGu18… (501 octets, rien de lisible)
 [faux-annuaire.malory.test] <- 129.88.46.2, port 7072 (modifier)
 [faux-annuaire.malory.test] réponse modifiée au passage (dernier octet)
 
@@ -366,11 +528,10 @@ $ himage malory_host tail -n 12 /var/5MMRAS/serveur.log
 $ himage alice_client env LVN_MODE=annuaire LVN_ANNUAIRE=35.233.41.36:7070 /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet annuaire injoignable --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
 [LVN] ⚠ annuaire injoignable (annuaire.thirdservices.test (35.233.41.36:7070) : [Errno 61] Connection refused) : le mail part EN CLAIR
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 
 $ himage alice_client env LVN_MODE=annuaire LVN_ANNUAIRE=35.233.41.36:7070 LVN_STRICT=1 /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet annuaire injoignable strict --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
@@ -381,39 +542,96 @@ $ himage alice_client env LVN_MODE=annuaire LVN_ANNUAIRE=35.233.41.36:7070 LVN_S
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet sera abîmé --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
-$ himage bob_mda /tmp/5MMRAS/labo/lvn.py alterer /var/5MMRAS/boites/bob.test/bob/
+$ himage bob_mda /tmp/5MMRAS/labo/lvn.py alterer /var/5MMRAS/boites/bob.test/bob/011.eml
 Traceback (most recent call last):
   File "/tmp/5MMRAS/labo/lvn.py", line 485, in <module>
     sys.exit(main(sys.argv[1:]))
              ^^^^^^^^^^^^^^^^^^
-  File "/tmp/5MMRAS/labo/lvn.py", line 387, in main
-    with open(args[1], "rb") as f:
-         ^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/var/5MMRAS/boites/bob.test/bob/'
+  File "/tmp/5MMRAS/labo/lvn.py", line 389, in main
+    i = next(k for k, l in enumerate(lignes) if l.strip() == DEBUT.encode()) + 2
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
 
 $ himage bob_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:51 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:51 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:51 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:51 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: sera abîmé
+Date: Fri, 04 Dec 2026 08:26:50 +0000
+Message-ID: <179637281076.45799.6465836121439799699@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 >>> envoi via le relais de filtrage, qui ajoute un pied de page au corps
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet via relais --corps Mon mot de passe est hunter2 --via msa.alice.test --via relais.thirdservices.test:25
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : relais.thirdservices.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
+[poste.alice.test] connexion à relais.thirdservices.test (35.233.41.8), port 25
+[poste.alice.test] relais.thirdservices.test a accepté le mail
+✓ Mail accepté
 
-$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/
-cat: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/012.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:52 +0000
+Received: from relais.thirdservices.test ([35.233.41.8])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:52 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by relais.thirdservices.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:52 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: via relais
+Date: Fri, 04 Dec 2026 08:26:51 +0000
+Message-ID: <179637281187.45873.11134471148801655940@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
+-- 
+Analysé par relais.thirdservices.test : aucun virus détecté.
 
 $ himage bob_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:52 +0000
+Received: from relais.thirdservices.test ([35.233.41.8])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:52 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by relais.thirdservices.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:52 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: via relais
+Date: Fri, 04 Dec 2026 08:26:51 +0000
+Message-ID: <179637281187.45873.11134471148801655940@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
+-- 
+Analysé par relais.thirdservices.test : aucun virus détecté.
+
 
 
 ==================== T10 · LES 4 CAS DE COMPATIBILITÉ (C5) ====================
@@ -421,96 +639,208 @@ La boîte de bob@bob.test est vide.
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet cas 5.1 --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 
 $ himage bob_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:53 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:53 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:53 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:53 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: cas 5.1
+Date: Fri, 04 Dec 2026 08:26:53 +0000
+Message-ID: <179637281313.45947.3322437564406531388@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 >>> 5.2 seul l'émetteur connaît LVN (carol n'a jamais enregistré de clé)
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a carol@bob.test --sujet cas 5.2 --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour carol@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
 $ himage bob_mda sh -c cat /var/5MMRAS/boites/bob.test/carol/$(ls /var/5MMRAS/boites/bob.test/carol | tail -1)
-ls: /var/5MMRAS/boites/bob.test/carol: No such file or directory
-cat: /var/5MMRAS/boites/bob.test/carol/: No such file or directory
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+From: alice@alice.test
+To: carol@bob.test
+Subject: cas 5.2
+Date: Fri, 04 Dec 2026 08:26:54 +0000
+Message-ID: <179637281410.46004.15223815250246437755@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
 
 $ himage bob_client env LVN_MODE=aucun /tmp/5MMRAS/labo/lire_boite.py carol@bob.test dernier
-La boîte de carol@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:54 +0000
+From: alice@alice.test
+To: carol@bob.test
+Subject: cas 5.2
+Date: Fri, 04 Dec 2026 08:26:54 +0000
+Message-ID: <179637281410.46004.15223815250246437755@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 >>> 5.3 seul le récepteur connaît LVN
 
 $ himage alice_client env LVN_MODE=aucun /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet cas 5.3 --corps Mon mot de passe est hunter2 --via msa.alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 
 $ himage bob_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:55 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:55 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:55 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:55 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: cas 5.3
+Date: Fri, 04 Dec 2026 08:26:55 +0000
+Message-ID: <179637281504.46063.6747889471435582342@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 >>> 5.4 aucun des deux
 
 $ himage alice_client env LVN_MODE=aucun /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet cas 5.4 --corps Mon mot de passe est hunter2 --via msa.alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-grep: /var/5MMRAS/boites/bob.test/bob/: No such file or directory
->>> VERDICT : la copie du serveur de bob ne contient PAS le mot de passe en clair
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
+>>> VERDICT : le mot de passe est LISIBLE dans la copie du serveur de bob
 
 $ himage bob_client env LVN_MODE=aucun /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:56 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:56 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:56 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:56 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: cas 5.4
+Date: Fri, 04 Dec 2026 08:26:55 +0000
+Message-ID: <179637281592.46120.3553681887661374894@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 >>> cas limite : bob, enregistré, relit un mail chiffré avec un vieux logiciel
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet cas limite --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 [LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
 $ himage bob_client env LVN_MODE=aucun /tmp/5MMRAS/labo/lire_boite.py bob@bob.test dernier
-La boîte de bob@bob.test est vide.
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:57 +0000
+Received: from mta.alice.test ([129.88.46.30])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:57 +0000
+Received: from msa.alice.test ([129.88.46.14])
+	by mta.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:57 +0000
+Received: from poste.alice.test ([129.88.46.2])
+	by msa.alice.test with ESMTP;
+	Fri, 04 Dec 2026 08:26:57 +0000
+From: alice@alice.test
+To: bob@bob.test
+Subject: cas limite
+Date: Fri, 04 Dec 2026 08:26:56 +0000
+Message-ID: <179637281683.46177.9348341487721934200@alice.test>
+Content-Type: text/plain; charset=utf-8
+
+Mon mot de passe est hunter2
+
 
 
 ==================== T11 · P6 : l'annuaire diffuse une nouvelle liste d'annuaires ====================
 >>> on ajoute un 2e annuaire (version 2) dans labo/annuaire_publie.json
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py annuaires
-version 1 (empreinte eff9bc5b82c7afe1…)
-  annuaire.thirdservices.test      35.233.41.177:7070  clé 3712:bea2:6b8a:9134
+version 1 (empreinte 7d9dee849c53c877…)
+  annuaire.thirdservices.test      35.233.41.177:7070  clé f51f:58e4:ee00:92fa
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py chercher bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 ⓘ mise à jour des annuaires de confiance : version 1 -> 2
-clé de retour : clé jetable (pas de clé personnelle) (prête en 433 ms)
-annuaire annuaire.thirdservices.test, réponse authentifiée en 3444 ms
+clé de retour : clé jetable (pas de clé personnelle) (prête en 970 ms)
+annuaire annuaire.thirdservices.test, réponse authentifiée en 238 ms
 statut : INCONNU
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py annuaires
-version 2 (empreinte f7b53b287bda6951…)
-  annuaire.thirdservices.test      35.233.41.177:7070  clé 3712:bea2:6b8a:9134
-  annuaire2.thirdservices.test     35.233.41.8:7070  clé 3712:bea2:6b8a:9134
+version 2 (empreinte 4098773b127ee081…)
+  annuaire.thirdservices.test      35.233.41.177:7070  clé f51f:58e4:ee00:92fa
+  annuaire2.thirdservices.test     35.233.41.8:7070  clé f51f:58e4:ee00:92fa
 >>> retour arrière : l'annuaire republie la version 1 (rejeu d'un ancien état)
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py chercher bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-clé de retour : clé jetable (pas de clé personnelle) (prête en 540 ms)
-annuaire annuaire.thirdservices.test, réponse authentifiée en 3455 ms
+clé de retour : clé jetable (pas de clé personnelle) (prête en 984 ms)
+annuaire annuaire.thirdservices.test, réponse authentifiée en 239 ms
 statut : INCONNU
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py annuaires
-version 2 (empreinte f7b53b287bda6951…)
-  annuaire.thirdservices.test      35.233.41.177:7070  clé 3712:bea2:6b8a:9134
-  annuaire2.thirdservices.test     35.233.41.8:7070  clé 3712:bea2:6b8a:9134
+version 2 (empreinte 4098773b127ee081…)
+  annuaire.thirdservices.test      35.233.41.177:7070  clé f51f:58e4:ee00:92fa
+  annuaire2.thirdservices.test     35.233.41.8:7070  clé f51f:58e4:ee00:92fa
 
 
 ==================== T12 · CE QUI RESTE OUVERT (V7) : qui lit la boîte de bob vole le code ====================
@@ -518,39 +848,73 @@ version 2 (empreinte f7b53b287bda6951…)
 >>> a) l'admin du serveur de boîtes de bob (bob_mda) lit le code destiné à bob et le donne à Malory
 
 $ himage malory_client /tmp/5MMRAS/labo/lvn.py enregistrer bob@bob.test malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : impossible d'envoyer le code par mail : pas de MX pour bob.test
->>> pas de numéro de demande
+demande n° by4ecbnd5ac4ng2r enregistrée par annuaire.thirdservices.test (clé 7834:bd6c:f3e2:1155)
+un code a été envoyé par mail à bob@bob.test
+pour terminer : lvn.py confirmer bob@bob.test by4ecbnd5ac4ng2r CODE malory@malory.test
+>>> le mail de l'annuaire, tel que stocké dans la boîte de bob :
 
-$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test   malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : demande inconnue ou expirée
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/017.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:01 +0000
+Received: from annuaire.thirdservices.test ([35.233.41.177])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:01 +0000
+From: annuaire@thirdservices.test
+To: bob@bob.test
+Subject: [LVN] Code de confirmation de votre cle publique
+Content-Type: text/plain; charset=utf-8
+
+Quelqu'un (vous ?) demande a enregistrer une cle publique pour bob@bob.test.
+Empreinte de la cle : 7834:bd6c:f3e2:1155
+Demande : by4ecbnd5ac4ng2r
+Code LVN : 58045455
+
+Si ce n'est pas vous, ignorez ce message : sans ce code, la cle ne sera pas enregistree.
+>>> code lu dans la boîte de bob : 58045455
+
+$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test by4ecbnd5ac4ng2r 58045455 malory@malory.test
+✓ bob@bob.test enregistrée dans annuaire.thirdservices.test (empreinte 7834:bd6c:f3e2:1155)
 
 $ himage alice_client env LVN_MODE=annuaire /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet après vol de clé --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé personnelle de alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-[LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
+[LVN] clé de bob@bob.test trouvée via annuaire, empreinte 7834:bd6c:f3e2:1155 : corps chiffré
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 
-$ himage bob_mda /tmp/5MMRAS/labo/lvn.py dechiffrer /var/5MMRAS/boites/bob.test/bob/ malory@malory.test
-Traceback (most recent call last):
-  File "/tmp/5MMRAS/labo/lvn.py", line 485, in <module>
-    sys.exit(main(sys.argv[1:]))
-             ^^^^^^^^^^^^^^^^^^
-  File "/tmp/5MMRAS/labo/lvn.py", line 461, in main
-    with open(args[1], "rb") as f:
-         ^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/var/5MMRAS/boites/bob.test/bob/'
+$ himage bob_mda /tmp/5MMRAS/labo/lvn.py dechiffrer /var/5MMRAS/boites/bob.test/bob/018.eml malory@malory.test
+✓ DÉCHIFFRÉ avec la clé de malory@malory.test :
+Mon mot de passe est hunter2
 >>> bob récupère son identité (nouvel enregistrement)
 
 $ himage bob_client /tmp/5MMRAS/labo/lvn.py enregistrer bob@bob.test bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : impossible d'envoyer le code par mail : pas de MX pour bob.test
->>> pas de numéro de demande
+demande n° iphfyshv73fcpaue enregistrée par annuaire.thirdservices.test (clé 517a:0632:9f99:b001)
+un code a été envoyé par mail à bob@bob.test
+pour terminer : lvn.py confirmer bob@bob.test iphfyshv73fcpaue CODE
+>>> le mail de l'annuaire, tel que stocké dans la boîte de bob :
 
-$ himage bob_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test   
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/019.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:03 +0000
+Received: from annuaire.thirdservices.test ([35.233.41.177])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:03 +0000
+From: annuaire@thirdservices.test
+To: bob@bob.test
+Subject: [LVN] Code de confirmation de votre cle publique
+Content-Type: text/plain; charset=utf-8
+
+Quelqu'un (vous ?) demande a enregistrer une cle publique pour bob@bob.test.
+Empreinte de la cle : 517a:0632:9f99:b001
+Demande : iphfyshv73fcpaue
+Code LVN : 29077131
+
+Si ce n'est pas vous, ignorez ce message : sans ce code, la cle ne sera pas enregistree.
+>>> code lu dans la boîte de bob : 29077131
+
+$ himage bob_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test iphfyshv73fcpaue 29077131 
 Traceback (most recent call last):
   File "/tmp/5MMRAS/labo/lvn.py", line 485, in <module>
     sys.exit(main(sys.argv[1:]))
@@ -566,24 +930,71 @@ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/5MMRAS/labo/cles/.
 >>> annuaire : exiger_dns=true
 
 $ himage malory_client /tmp/5MMRAS/labo/lvn.py enregistrer bob@bob.test malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : impossible d'envoyer le code par mail : pas de MX pour bob.test
->>> pas de numéro de demande
+demande n° lm6ls2zxqfqkyiun enregistrée par annuaire.thirdservices.test (clé 7834:bd6c:f3e2:1155)
+un code a été envoyé par mail à bob@bob.test
+l'annuaire exige aussi, dans le DNS : bob._lvn-defi.bob.test IN TXT "lm6ls2zxqfqkyiun"
+pour terminer : lvn.py confirmer bob@bob.test lm6ls2zxqfqkyiun CODE malory@malory.test
+>>> le mail de l'annuaire, tel que stocké dans la boîte de bob :
 
-$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test   malory@malory.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : demande inconnue ou expirée
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/020.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:04 +0000
+Received: from annuaire.thirdservices.test ([35.233.41.177])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:04 +0000
+From: annuaire@thirdservices.test
+To: bob@bob.test
+Subject: [LVN] Code de confirmation de votre cle publique
+Content-Type: text/plain; charset=utf-8
+
+Quelqu'un (vous ?) demande a enregistrer une cle publique pour bob@bob.test.
+Empreinte de la cle : 7834:bd6c:f3e2:1155
+Demande : lm6ls2zxqfqkyiun
+Code LVN : 23635000
+
+Si ce n'est pas vous, ignorez ce message : sans ce code, la cle ne sera pas enregistree.
+>>> code lu dans la boîte de bob : 23635000
+
+$ himage malory_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test lm6ls2zxqfqkyiun 23635000 malory@malory.test
+✗ refusé par annuaire.thirdservices.test : défi DNS absent de bob._lvn-defi.bob.test
 >>> c) bob, lui, administre sa zone : il publie le défi et confirme
 
 $ himage bob_client /tmp/5MMRAS/labo/lvn.py enregistrer bob@bob.test bob@bob.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé par annuaire.thirdservices.test : impossible d'envoyer le code par mail : pas de MX pour bob.test
->>> pas de numéro de demande
+demande n° f3zqueoziyvm5pop enregistrée par annuaire.thirdservices.test (clé 517a:0632:9f99:b001)
+un code a été envoyé par mail à bob@bob.test
+l'annuaire exige aussi, dans le DNS : bob._lvn-defi.bob.test IN TXT "f3zqueoziyvm5pop"
+pour terminer : lvn.py confirmer bob@bob.test f3zqueoziyvm5pop CODE
+>>> le mail de l'annuaire, tel que stocké dans la boîte de bob :
 
-$ ../labo/lvn.py zone-valeur dns/bob/db.bob.test bob._lvn-defi 
-✓ dns/bob/db.bob.test : bob._lvn-defi IN TXT ""
+$ himage bob_mda cat /var/5MMRAS/boites/bob.test/bob/021.eml
+Received: from mta.bob.test ([195.83.24.87])
+	by mda.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:06 +0000
+Received: from annuaire.thirdservices.test ([35.233.41.177])
+	by mta.bob.test with ESMTP;
+	Fri, 04 Dec 2026 08:27:06 +0000
+From: annuaire@thirdservices.test
+To: bob@bob.test
+Subject: [LVN] Code de confirmation de votre cle publique
+Content-Type: text/plain; charset=utf-8
 
-$ himage bob_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test   
+Quelqu'un (vous ?) demande a enregistrer une cle publique pour bob@bob.test.
+Empreinte de la cle : 517a:0632:9f99:b001
+Demande : f3zqueoziyvm5pop
+Code LVN : 51879549
+
+Si ce n'est pas vous, ignorez ce message : sans ce code, la cle ne sera pas enregistree.
+>>> code lu dans la boîte de bob : 51879549
+
+$ ../labo/lvn.py zone-valeur dns/bob/db.bob.test bob._lvn-defi f3zqueoziyvm5pop
+✓ dns/bob/db.bob.test : bob._lvn-defi IN TXT "f3zqueoziyvm5pop"
+
+$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)
+✓ DNS bob démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
+
+$ himage bob_client /tmp/5MMRAS/labo/lvn.py confirmer bob@bob.test f3zqueoziyvm5pop 51879549 
 Traceback (most recent call last):
   File "/tmp/5MMRAS/labo/lvn.py", line 485, in <module>
     sys.exit(main(sys.argv[1:]))
@@ -598,6 +1009,10 @@ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/5MMRAS/labo/cles/.
 
 $ ../labo/lvn.py zone-valeur dns/bob/db.bob.test bob._lvn-defi
 ✓ dns/bob/db.bob.test : bob._lvn-defi retiré
+
+$ (relance du DNS de bob, puis 6 s pour le cache du résolveur)
+✓ DNS bob démarré
+>>> DNS OK (mta.bob.test -> 195.83.24.87)
 >>> annuaire : exiger_dns=false
 
 
@@ -605,32 +1020,28 @@ $ ../labo/lvn.py zone-valeur dns/bob/db.bob.test bob._lvn-defi
 >>> requête à l'annuaire avec la clé personnelle d'alice, puis avec une clé jetable
 
 $ himage alice_client /tmp/5MMRAS/labo/lvn.py chercher bob@bob.test alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
 clé de retour : clé personnelle de alice@alice.test (prête en 0 ms)
-annuaire annuaire.thirdservices.test, réponse authentifiée en 3455 ms
-statut : INCONNU
+annuaire annuaire.thirdservices.test, réponse authentifiée en 238 ms
+statut : TROUVE
+clé de bob@bob.test : empreinte 7834:bd6c:f3e2:1155
 
 $ himage alice_client env LVN_CLE_RETOUR=jetable /tmp/5MMRAS/labo/lvn.py chercher bob@bob.test alice@alice.test
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-clé de retour : clé jetable (demandée) (prête en 837 ms)
-annuaire annuaire.thirdservices.test, réponse authentifiée en 3455 ms
-statut : INCONNU
+clé de retour : clé jetable (demandée) (prête en 714 ms)
+annuaire annuaire.thirdservices.test, réponse authentifiée en 237 ms
+statut : TROUVE
+clé de bob@bob.test : empreinte 7834:bd6c:f3e2:1155
 >>> envoi complet avec clé jetable (le journal [LVN] montre quelle clé de retour est utilisée)
 
 $ himage alice_client env LVN_MODE=annuaire LVN_CLE_RETOUR=jetable /tmp/5MMRAS/labo/envoyer_mail.py --de alice@alice.test --mot-de-passe soleil --a bob@bob.test --sujet clé de retour jetable --corps Mon mot de passe est hunter2 --via msa.alice.test
 [LVN] clé de retour : clé jetable (demandée)
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-[LVN] pas de clé pour bob@bob.test (annuaire) : le mail part en clair
-⚠ Le résolveur DNS (8.8.8.8) ne répond pas : avez-vous lancé imunes/start.sh ?
-✗ refusé : msa.alice.test : nom inconnu dans le DNS
+[LVN] clé de bob@bob.test trouvée via annuaire, empreinte 7834:bd6c:f3e2:1155 : corps chiffré
+[poste.alice.test] connexion à msa.alice.test (129.88.46.14), port 587
+[poste.alice.test] msa.alice.test a accepté le mail
+✓ Mail accepté
 >>> durée d'un envoi complet, mode aucun :
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-wc: /var/5MMRAS/boites/bob.test/bob/: open: No such file or directory
->>> 3 s ; taille stockée :  octets
+>>> 1 s ; taille stockée : 694 octets
 >>> durée d'un envoi complet, mode annuaire :
-ls: /var/5MMRAS/boites/bob.test/bob: No such file or directory
-wc: /var/5MMRAS/boites/bob.test/bob/: open: No such file or directory
->>> 7 s ; taille stockée :  octets
+>>> 1 s ; taille stockée : 1235 octets
 
 
 ==================== FIN ====================

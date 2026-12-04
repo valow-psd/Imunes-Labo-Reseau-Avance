@@ -36,7 +36,16 @@ Lors de cette première fois, `start.sh` signale **deux erreurs normales** : `an
 himage alice_client dig +short mta.bob.test      # doit afficher 195.83.24.87
 ```
 
-Si `timed out` s'affiche, rien ne marchera : les mails ne partent pas (« nom inconnu dans le DNS »). Relancez le résolveur avec `./recharger_dns.sh resolveur`, attendez 5 s et réessayez. Si ça ne marche toujours pas : `./arret.sh`, Terminate, Execute, `./start.sh`.
+Si `timed out` s'affiche, essayez d'abord (cause trouvée le 4 décembre : le résolveur n'avait pas de route par défaut) :
+
+```sh
+himage dns_resolver route add default 8.8.8.1
+himage alice_client dig +short mta.bob.test      # 195.83.24.87 ?
+```
+
+La topologie est corrigée (`8.8.8.8/24`), mais seulement pour une expérience relancée après rechargement du fichier `.imn`. `lvn_tests.sh` ajoute cette route lui-même si elle manque.
+
+Si ça ne suffit pas, rien ne marchera : les mails ne partent pas (« nom inconnu dans le DNS »). Relancez le résolveur avec `./recharger_dns.sh resolveur`, attendez 5 s et réessayez. Si ça ne marche toujours pas : `./arret.sh`, Terminate, Execute, `./start.sh`.
 Depuis le 4 décembre, `lvn_tests.sh` fait cette vérification lui-même et s'arrête si le DNS reste muet.
 
 ## 3. Préparer LVN (une seule fois par session)
