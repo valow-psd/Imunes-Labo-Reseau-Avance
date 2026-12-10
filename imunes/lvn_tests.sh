@@ -85,11 +85,8 @@ verifier_dns() {
   exit 1
 }
 
-# Après une modification de la zone de bob : relancer son serveur, puis attendre la fin du
-# cache du résolveur (5 s, voir dns/resolveur/named.conf). Le résolveur n'est pas relancé.
-# On relance aussi le résolveur : cela vide son cache. Sinon, un nom qui n'existait pas
-# (ex. bob._lvn-defi, demandé par l'annuaire juste avant) peut rester « inexistant » : le
-# résolveur valide DNSSEC et réutilise les enregistrements NSEC en cache (RFC 8198).
+# Après une modification de la zone de bob : relancer son serveur, et aussi le résolveur, ce qui
+# vide son cache : la nouvelle valeur du TXT est vue tout de suite.
 recharger_bob() { printf '\n$ (relance du DNS de bob et du résolveur, pour vider son cache)\n'
                   relancer_dns bob; relancer_dns resolveur; sleep 3; verifier_dns; }
 
@@ -111,8 +108,6 @@ confirmer() { if [ -z "$DEMANDE" ]; then note "PROBLÈME : pas de numéro de dem
               if [ -n "$3" ]; then cmd himage "$1" $LABO/lvn.py confirmer bob@bob.test "$DEMANDE" "$2" "$3"
               else cmd himage "$1" $LABO/lvn.py confirmer bob@bob.test "$DEMANDE" "$2"; fi; }
 
-config_annuaire() { printf '{"exiger_dns": %s}\n' "$1" > ../labo/annuaire_config.json; note "annuaire : exiger_dns=$1"; }
-
 # --- Préparation ---------------------------------------------------------------------------
 preparer() {
   titre "PRÉPARATION"
@@ -121,10 +116,8 @@ preparer() {
     [ -f ../labo/cles/$a.rsa ] || cmd ../labo/lvn.py nouvelle-cle $a
   done
   [ -f ../labo/cles/annuaire.thirdservices.test.rsa ] || cmd ../labo/lvn.py nouvelle-cle-annuaire
-  config_annuaire false
   note "solution naïve : clé de bob publiée en TXT dans sa zone"
   cmd ../labo/lvn.py zone-txt $ZONE_BOB bob._lvn bob@bob.test
-  cmd ../labo/lvn.py zone-valeur $ZONE_BOB bob._lvn-defi
   relancer_dns bob
   relancer_dns thirdservices
   relancer_dns resolveur
@@ -278,29 +271,14 @@ json.dump(e, open(f,'w'), indent=2)"
 
 T12() {
   titre "T12 · CE QUI RESTE OUVERT (V7) : qui lit la boîte de bob vole le code"
-  config_annuaire false
-  note "a) l'admin du serveur de boîtes de bob (bob_mda) lit le code destiné à bob et le donne à Malory"
+  note "l'admin du serveur de boîtes de bob (bob_mda) lit le code destiné à bob et le donne à Malory"
   enregistrer malory_client malory@malory.test
   confirmer malory_client "$CODE" malory@malory.test
   envoi annuaire "" "après vol de clé"
   malory_dechiffre
   note "bob récupère son identité (nouvel enregistrement)"
   enregistrer bob_client bob@bob.test; confirmer bob_client "$CODE"
-  note "b) même vol, mais l'annuaire exige aussi un TXT de défi dans la zone de bob"
-  config_annuaire true
-  enregistrer malory_client malory@malory.test
-  confirmer malory_client "$CODE" malory@malory.test
-  note "c) bob, lui, administre sa zone : il publie le défi et confirme"
-  enregistrer bob_client bob@bob.test || return 1
-  cmd ../labo/lvn.py zone-valeur $ZONE_BOB bob._lvn-defi "$DEMANDE"
-  recharger_bob
-  note "ce que voit l'annuaire dans le DNS (résolveur, puis serveur de bob directement) :"
-  cmd himage thirdservice_host_4 dig +short TXT bob._lvn-defi.bob.test
-  cmd himage thirdservice_host_4 dig +short +norec @195.83.24.123 TXT bob._lvn-defi.bob.test
-  confirmer bob_client "$CODE"
-  cmd ../labo/lvn.py zone-valeur $ZONE_BOB bob._lvn-defi
-  recharger_bob
-  config_annuaire false
+  cmd himage alice_client $LABO/lvn.py chercher bob@bob.test
 }
 
 T13() {

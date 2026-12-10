@@ -99,7 +99,7 @@ Vérifiez chaque ligne. Si un test ne donne pas le résultat attendu, notez son 
 | T9 | mail modifié / pied de page du relais | `ÉCHEC du déchiffrement : message modifié` ; via relais : `hunter2` lu + `[LVN] texte ajouté hors de la partie chiffrée` |
 | T10 | 4 cas de compatibilité | 5.1 chiffré et lu ; 5.2, 5.3, 5.4 en clair et lus ; cas limite : bloc chiffré illisible avec un vieux logiciel |
 | T11 | P6, nouvelle liste d'annuaires | `mise à jour … version 1 -> 2`, puis `annuaires` affiche 2 entrées ; le retour à la version 1 est ignoré |
-| T12 | V7 : vol du code dans la boîte de bob | a) Malory **réussit** (`✓ … enregistrée`, puis `✓ DÉCHIFFRÉ`) ← verrou non levé ; b) avec `exiger_dns` : `défi DNS absent` ; c) bob réussit avec le TXT |
+| T12 | V7 : vol du code dans la boîte de bob | Malory **réussit** (`✓ … enregistrée`, puis `✓ DÉCHIFFRÉ`) ← verrou non levé ; puis bob se réenregistre et `chercher` redonne sa clé |
 | T13 | coûts | `clé de retour : clé personnelle…` puis `clé jetable…` avec leurs durées ; durée d'envoi et taille du `.eml`, en clair et en chiffré |
 
 ## 6. Ramener les résultats
@@ -109,7 +109,7 @@ Vérifiez chaque ligne. Si un test ne donne pas le résultat attendu, notez son 
   1. T0 et T5 côte à côte : le `.eml` en clair, puis le `.eml` chiffré (l'avant/après).
   2. T2 : Malory déchiffre (la faille de la solution naïve).
   3. T7 : le journal du faux annuaire, dans `./journal.sh`.
-  4. T12 a) : la limite V7.
+  4. T12 : la limite V7.
 
 ## 7. Arrêter proprement
 
@@ -119,7 +119,7 @@ Vérifiez chaque ligne. Si un test ne donne pas le résultat attendu, notez son 
 
 Puis **Experiment → Terminate** dans IMUNES.
 
-> Les tests modifient `dns/bob/db.bob.test` (bloc `; --- LVN … ---`), `labo/annuaire_config.json` et `labo/annuaire_publie.json`, et les remettent dans leur état d'origine à la fin. Si un test est interrompu en plein milieu, relancez `./lvn_tests.sh preparer`.
+> Les tests modifient `dns/bob/db.bob.test` (bloc `; --- LVN … ---`) et `labo/annuaire_publie.json`, et les remettent dans leur état d'origine à la fin. Si un test est interrompu en plein milieu, relancez `./lvn_tests.sh preparer`.
 
 ## En cas de problème
 

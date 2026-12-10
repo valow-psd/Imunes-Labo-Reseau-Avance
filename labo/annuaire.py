@@ -13,7 +13,6 @@ Opérations :
 Fichiers :
     labo/cles/annuaire.thirdservices.test.rsa   clé privée de l'annuaire (créée sur le poste)
     labo/annuaire_publie.json                   liste des annuaires que l'on diffuse (P6)
-    labo/annuaire_config.json                   options (exiger_dns), relues à chaque requête
     /var/5MMRAS/annuaire/cles.json              les clés enregistrées (dans le nœud)
 
 Lancé sur le nœud thirdservice_host_4 par imunes/serveurs.sh.
@@ -40,7 +39,6 @@ ECOUTE = os.environ.get("ANNUAIRE_ECOUTE", "0.0.0.0")
 PORT = int(os.environ.get("ANNUAIRE_PORT", lvn.PORT))
 
 ETAT_PUBLIE = os.environ.get("ANNUAIRE_PUBLIE", os.path.join(lvn.ICI, "annuaire_publie.json"))
-CONFIG = os.environ.get("ANNUAIRE_CONFIG", os.path.join(lvn.ICI, "annuaire_config.json"))
 STOCKAGE = os.path.join(outils.DONNEES, "annuaire", "cles.json")
 
 DUREE_DEMANDE = 600          # secondes pour confirmer un enregistrement
@@ -54,14 +52,6 @@ _demandes = {}               # numéro de demande -> {id, cle, code, expire, ess
 
 def journal(texte):
     print("[%s] %s" % (MON_NOM, texte), flush=True)
-
-
-def config():
-    try:
-        with open(CONFIG) as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return {}
 
 
 def lire_stockage():
@@ -114,10 +104,7 @@ def enregistrer(req):
         return {"statut": "REFUSE", "raison": "impossible d'envoyer le code par mail : " + erreur}
     journal("ENREGISTRER %s : demande %s, clé %s, code envoyé par mail"
             % (req["id"], demande, lvn.empreinte(req["cle"])))
-    reponse = {"statut": "EN_ATTENTE", "demande": demande}
-    if config().get("exiger_dns"):
-        reponse["dns"] = {"nom": nom_defi_dns(adresse), "valeur": demande}
-    return reponse
+    return {"statut": "EN_ATTENTE", "demande": demande}
 
 
 def confirmer(req):
@@ -134,12 +121,6 @@ def confirmer(req):
                 del _demandes[req["demande"]]
             journal("CONFIRMER %s : CODE FAUX (essai %d/%d)" % (req["id"], d["essais"], ESSAIS_MAX))
             return {"statut": "REFUSE", "raison": "code faux"}
-        if config().get("exiger_dns"):
-            adresse = req["id"][len(lvn.PREFIXE_ID):]
-            publie = outils.dns_txt(nom_defi_dns(adresse))
-            if req["demande"] not in publie:
-                journal("CONFIRMER %s : défi DNS absent de %s" % (req["id"], nom_defi_dns(adresse)))
-                return {"statut": "REFUSE", "raison": "défi DNS absent de %s" % nom_defi_dns(adresse)}
         del _demandes[req["demande"]]
     cles = lire_stockage()
     ancienne = cles.get(req["id"], {}).get("cle")
@@ -148,10 +129,6 @@ def confirmer(req):
     journal("CONFIRMER %s : ENREGISTRÉE (clé %s%s)" % (req["id"], lvn.empreinte(d["cle"]),
                                                        ", remplace %s" % lvn.empreinte(ancienne) if ancienne else ""))
     return {"statut": "ENREGISTRE"}
-
-
-def nom_defi_dns(adresse):
-    return "%s._lvn-defi.%s" % (outils.utilisateur_de(adresse).lower(), outils.domaine_de(adresse))
 
 
 def envoyer_le_code(adresse, demande, code, cle):
@@ -229,7 +206,6 @@ if __name__ == "__main__":
     if not lvn.cle_existe(MON_NOM):
         sys.exit("✗ pas de clé pour l'annuaire : sur le poste, lancez ../labo/lvn.py nouvelle-cle-annuaire")
     cle = lvn.charger_cle(MON_NOM)
-    journal("annuaire prêt sur le port %d (clé %s, %d clés enregistrées, exiger_dns=%s)"
-            % (PORT, lvn.empreinte(lvn.publique_texte(cle)), len(lire_stockage()),
-               bool(config().get("exiger_dns"))))
+    journal("annuaire prêt sur le port %d (clé %s, %d clés enregistrées)"
+            % (PORT, lvn.empreinte(lvn.publique_texte(cle)), len(lire_stockage())))
     lancer(cle).serve_forever()

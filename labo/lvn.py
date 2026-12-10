@@ -9,7 +9,6 @@ Sur votre poste (le PC, depuis imunes/), pour préparer les clés :
     ../labo/lvn.py nouvelle-cle-annuaire         clé de l'annuaire + liste de confiance (lvn_annuaires.json)
     ../labo/lvn.py zone-txt ZONE NOM [ADRESSE]   publie (ou retire, sans ADRESSE) la clé de ADRESSE
                                                  en TXT au nom NOM, dans le fichier de zone ZONE
-    ../labo/lvn.py zone-valeur ZONE NOM [TEXTE]  publie (ou retire) un TXT quelconque (défi DNS, P4)
 
 Sur un nœud (himage <nœud> /tmp/5MMRAS/labo/lvn.py ...) :
     chercher ADRESSE [MOI]           demande la clé de ADRESSE à l'annuaire (P3) ; MOI : l'adresse
@@ -284,18 +283,15 @@ def ligne_txt(nom, texte_publique):
     return "%s IN TXT ( %s )" % (nom, morceaux)
 
 
-def modifier_zone(fichier, nom, texte_publique, ligne=None):
+def modifier_zone(fichier, nom, texte_publique):
     """Remplace (ou retire) la clé publiée au nom `nom` dans le fichier de zone, et augmente le
-    numéro de série. Les lignes ajoutées sont entre deux marqueurs, pour pouvoir les retrouver.
-    `ligne` : une ligne de zone toute faite, à la place d'une clé."""
+    numéro de série. Les lignes ajoutées sont entre deux marqueurs, pour pouvoir les retrouver."""
     with open(fichier) as f:
         zone = f.read()
     debut, fin = "; --- LVN %s (début) ---" % nom, "; --- LVN %s (fin) ---" % nom
     zone = re.sub(r"\n?%s.*?%s\n" % (re.escape(debut), re.escape(fin)), "\n", zone, flags=re.S)
     if texte_publique:
-        ligne = ligne_txt(nom, texte_publique)
-    if ligne:
-        zone = zone.rstrip("\n") + "\n\n%s\n%s\n%s\n" % (debut, ligne, fin)
+        zone = zone.rstrip("\n") + "\n\n%s\n%s\n%s\n" % (debut, ligne_txt(nom, texte_publique), fin)
     zone, n = re.subn(r"(SOA[^(]*\(\s*)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1), zone, count=1)
     if n != 1:
         raise SystemExit("✗ numéro de série introuvable dans %s" % fichier)
@@ -376,12 +372,6 @@ def main(args):
                                 else "retiré"))
         return 0
 
-    if cmd == "zone-valeur" and len(args) in (3, 4):
-        ligne = '%s IN TXT "%s"' % (args[2], args[3]) if len(args) == 4 else None
-        modifier_zone(args[1], args[2], None, ligne)
-        print("✓ %s : %s" % (args[1], ligne or args[2] + " retiré"))
-        return 0
-
     if cmd == "alterer" and len(args) == 2:
         # Pour les tests : change un caractère au milieu du bloc chiffré d'un mail stocké.
         with open(args[1], "rb") as f:
@@ -427,9 +417,6 @@ def main(args):
         print("demande n° %s enregistrée par %s (clé %s)" % (reponse["demande"], annuaire,
                                                               empreinte(publique_texte(cle))))
         print("un code a été envoyé par mail à %s" % args[1])
-        if reponse.get("dns"):
-            print("l'annuaire exige aussi, dans le DNS : %s IN TXT \"%s\"" % (reponse["dns"]["nom"],
-                                                                               reponse["dns"]["valeur"]))
         print("pour terminer : lvn.py confirmer %s %s CODE%s" % (args[1], reponse["demande"],
                                                                  " " + nom if nom != args[1] else ""))
         return 0

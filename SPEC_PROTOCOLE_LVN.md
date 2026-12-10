@@ -14,7 +14,6 @@ Les points où le code fait un choix discutable sont regroupés à la fin (§12)
 | Requête à l'annuaire | TCP, du poste vers l'annuaire, port **7070** | une ligne `LVN1 <base64>` (§5) |
 | Réponse de l'annuaire | TCP, même connexion | une ligne `LVN1 <base64>` ou `LVN1-ERREUR <texte>` (§5) |
 | Mail de confirmation (P4) | SMTP, de l'annuaire vers l'adresse à vérifier | mail texte (§7.3) |
-| Défi DNS (P4, option) | zone DNS du domaine de l'utilisateur | TXT `<local>._lvn-defi.<domaine>` (§7.4) |
 | Liste de confiance (P2/P6) | fichier sur le poste + champ `maj` des réponses | JSON (§8) |
 | Mode naïf (l'« avant », hors protocole) | zone DNS du destinataire | TXT `<local>._lvn.<domaine>` (§10) |
 
@@ -296,11 +295,6 @@ Réponse :
 ```json
 {"defi":"…","demande":"vzwqwdo46j5rw2mt","statut":"EN_ATTENTE","v":1}
 ```
-Si l'annuaire exige le défi DNS (option `exiger_dns`), il ajoute :
-```json
-"dns":{"nom":"bob._lvn-defi.bob.test","valeur":"vzwqwdo46j5rw2mt"}
-```
-
 La réponse est chiffrée pour la clé à enregistrer. Seul celui qui détient la clé privée correspondante connaît donc le numéro de demande.
 
 Une demande ne remplace pas les précédentes : plusieurs demandes peuvent être en attente pour le même `id`.
@@ -335,18 +329,11 @@ L'annuaire vérifie **dans cet ordre** et s'arrête à la première erreur (tout
 | 1 | la demande existe, appartient au même `id` et n'a pas expiré (600 s) | `demande inconnue ou expirée` |
 | 2 | `cle_retour` = clé de la demande | `la confirmation doit venir du détenteur de la clé` |
 | 3 | `code` correct (comparaison en temps constant). Sinon `essais + 1` ; au **3e** essai faux, la demande est **supprimée** | `code faux` |
-| 4 | si `exiger_dns` : un TXT au nom `<local>._lvn-defi.<domaine>` a pour valeur **exactement** le numéro de demande | `défi DNS absent de <nom>` |
 
 Si tout est bon : la demande est supprimée (usage unique), la clé est enregistrée pour `id` et **remplace** l'éventuelle clé précédente. Réponse :
 ```json
 {"defi":"…","statut":"ENREGISTRE","v":1}
 ```
-
-Défi DNS, format de zone :
-```
-bob._lvn-defi IN TXT "vzwqwdo46j5rw2mt"
-```
-`<local>` est la partie locale de l'adresse, en minuscules.
 
 ---
 
@@ -449,7 +436,7 @@ Il ne fait pas partie du protocole LVN. On le décrit dans la RFC comme l'altern
 | Délais | client 10 s, annuaire 15 s |
 | Lignes d'armure | 64 caractères base64 |
 | Préfixe d'identifiant | `lvn:` |
-| Noms DNS | `<local>._lvn.<dom>` (mode naïf), `<local>._lvn-defi.<dom>` (défi P4), `annuaire.thirdservices.test` (annuaire) |
+| Noms DNS | `<local>._lvn.<dom>` (mode naïf), `annuaire.thirdservices.test` (annuaire) |
 | Expéditeur des codes | `annuaire@thirdservices.test` |
 
 ---

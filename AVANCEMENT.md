@@ -47,7 +47,7 @@ Légende : ✅ fait · 🧪 codé et testé hors IMUNES (reste à prouver dans I
 | 4. MUA : chiffrement + en-tête `X-LVN` (P1) | 🧪 | `labo/themes/bout_en_bout.py` · test T5 |
 | 5. Preuve « après » + cas inhabituels | 🧪 | tests T5, T7, T8, T9 |
 | 6. Les 4 cas de compatibilité (C5) | 🧪 | test T10 |
-| 7. Enregistrement de clé (P4) + défi DNS optionnel | 🧪 | tests T4, T6, T12 |
+| 7. Enregistrement de clé (P4) | 🧪 | tests T4, T6, T12 |
 | 7 bis. Mise à jour des annuaires (P6) | 🧪 | test T11 |
 | 7 ter. Mesure du coût | 🧪 | test T13 |
 | **8. Séance IMUNES à l'Ensimag** | ⬜ | suivre [TUTO_IMUNES.md](TUTO_IMUNES.md), ramener `imunes/lvn_resultats.txt` |
@@ -62,11 +62,10 @@ Légende : ✅ fait · 🧪 codé et testé hors IMUNES (reste à prouver dans I
 | `labo/lvn.py` (nouveau) | Bibliothèque et ligne de commande du protocole : clés, liste de confiance, requêtes à l'annuaire, format du corps chiffré, mode naïf DNS. |
 | `labo/annuaire.py` (nouveau) | Serveur de l'annuaire (TCP 7070) sur `thirdservice_host_4` : CHERCHER, ENREGISTRER, CONFIRMER, diffusion P6. |
 | `labo/annuaire_pirate.py` (nouveau) | Faux annuaire de Malory sur `malory_host` (ports 7070 forge, 7071 espion, 7072 modifie). |
-| `labo/annuaire_config.json` (nouveau) | `exiger_dns` : P4 avec ou sans défi TXT. |
 | `labo/lvn_annuaires.json`, `labo/annuaire_publie.json` | Générés sur le PC par `lvn.py nouvelle-cle-annuaire` : liste de confiance « en dur » et état diffusé (P6). |
 | `labo/themes/bout_en_bout.py` | Le thème E : chiffrement côté alice, déchiffrement côté bob, 3 modes (`LVN_MODE`), clé de retour personnelle ou jetable (`LVN_CLE_RETOUR`). |
 | `imunes/dns/thirdservices/db.thirdservices.test` | + `annuaire IN A 35.233.41.177` (série 2 → 3). |
-| `imunes/dns/bob/db.bob.test` | Modifié par les tests : TXT `bob._lvn` (naïf) et `bob._lvn-defi` (P4). |
+| `imunes/dns/bob/db.bob.test` | Modifié par les tests : TXT `bob._lvn` (solution naïve). |
 | `imunes/serveurs.sh`, `imunes/journal.sh` | + l'annuaire et le faux annuaire. |
 | `imunes/5MMRAS-TP4.imn` | `dns_resolver` : `8.8.8.8/8` → `8.8.8.8/24`, cohérent avec le routeur (sinon pas de route par défaut, DNS muet). |
 | `imunes/diagnostic_dns.sh` (nouveau) | Diagnostic du DNS du bac à sable, maillon par maillon. |
@@ -80,7 +79,7 @@ Légende : ✅ fait · 🧪 codé et testé hors IMUNES (reste à prouver dans I
 - **Corps chiffré** : `-----BEGIN LVN MESSAGE-----`, base64 par lignes de 64, `-----END LVN MESSAGE-----`. Bloc = `01 | longueur(2) | RSA-OAEP(clé 32 o) | HMAC-SHA-256(32) | chiffré`.
 - **En-tête** : `X-LVN: v=1; a=rsa2048-oaep-sha256+hmac-sha256; k=<empreinte de la clé du destinataire>`.
 - **Annuaire** : TCP 7070, une ligne `LVN1 <base64>` par sens. Requête JSON `{v, op, id: "lvn:<adresse>", defi, cle_retour, etat, …}` chiffrée pour l'annuaire. Réponse chiffrée pour `cle_retour`, avec le même `defi`. Erreur non chiffrée : `LVN1-ERREUR <texte>`.
-- **Opérations** : `CHERCHER` → `TROUVE` / `INCONNU` · `ENREGISTRER` → `EN_ATTENTE` + code par mail (+ TXT `<user>._lvn-defi.<domaine>` si `exiger_dns`) · `CONFIRMER` → `ENREGISTRE` / `REFUSE` (3 essais, 10 minutes).
+- **Opérations** : `CHERCHER` → `TROUVE` / `INCONNU` · `ENREGISTRER` → `EN_ATTENTE` + code par mail · `CONFIRMER` → `ENREGISTRE` / `REFUSE` (3 essais, 10 minutes).
 - **P6** : le client envoie `etat` = SHA-256 de sa liste ; si elle diffère, la réponse contient `maj` ; le client n'accepte qu'une `version` plus grande.
 - **Mode naïf** : TXT `<user>._lvn.<domaine>` = `v=LVN1; k=rsa; p=<base64 du module>`.
 
@@ -94,7 +93,7 @@ Ce sont des verrous et des impasses trouvés « par notre propre travail », ce 
 4. **Nouveau verrou : rétrogradation (downgrade)**. Si l'annuaire est injoignable, on envoie en clair (C5 : le mail doit passer). Un attaquant qui bloque le port 7070 force donc l'envoi en clair. `LVN_STRICT=1` l'empêche, mais bloque alors le mail (T8). À mettre en C2 et C6.
 5. **Nouveau verrou : un relais modifie le corps** (pied de page de `relais.thirdservices.test`). Le texte ajouté hors du bloc est affiché à part comme « non protégé », et le déchiffrement fonctionne (T9).
 6. **Vieux logiciel de messagerie** : un bob enregistré qui lit avec un logiciel sans LVN voit un bloc illisible. Le mail n'est pas perdu, mais il est inutilisable (T10).
-7. **V7 démontré** : qui lit la boîte de bob (l'admin de `bob_mda`) peut voler le code et faire enregistrer sa clé (T12 a). Le défi DNS l'en empêche, sauf s'il est aussi admin de la zone (T12 b).
+7. **V7 démontré** : qui lit la boîte de bob (l'admin de `bob_mda`) peut voler le code et faire enregistrer sa clé (T12). Le défi DNS a été envisagé, puis retiré (voir journal, 9 déc.).
 8. **Nouveau verrou : métadonnées côté annuaire**. L'annuaire voit qui cherche la clé de qui, et à quelle heure. La clé jetable cache l'identité de la clé, mais pas l'adresse IP.
 9. **Nouveau verrou : clé privée de l'annuaire**. Si elle fuit, tout tombe (fausses réponses acceptées). Il faudrait la faire tourner via P6, en distribuant la nouvelle clé avant de révoquer l'ancienne.
 10. **P6 et retour arrière** : un annuaire qui republie une vieille liste est ignoré grâce au numéro de version (T11). Limite : le client reçoit `maj` à chaque requête tant que les états diffèrent.
@@ -116,6 +115,7 @@ Ce sont des verrous et des impasses trouvés « par notre propre travail », ce 
 
 ## Journal
 
+- **9 déc.** : **défi DNS de P4 retiré** du code, des tests et du bilan. Décision du groupe : trop complexe et trop contraignant (il faut que l'utilisateur administre la zone de son domaine). Il reste seulement comme idée écartée dans P4. Retirés : option `exiger_dns`, fichier `labo/annuaire_config.json`, commande `lvn.py zone-valeur`, T12 b et c. T12 ne montre plus que le vol du code (V7) et le réenregistrement de bob. `tests/test_lvn_local.py` : 41 vérifications OK. **Pas besoin de refaire IMUNES** : les extraits de T12 a gardés dans le bilan ne changent pas.
 - **2 déc.** : cadrage. Fichier de suivi créé. Décisions : RSA, annuaire sur `thirdservice_host_4`, périmètre P1–P6.
 - **4 déc.** : **3e passage IMUNES** (09:39), avec le correctif de `confirmer`. Fichiers : `lvn_resultats.txt` (3e bloc), `journal_resultat.txt`. **Tout est valable sauf T12 c.**
   - T4 : bob s'enregistre (code reçu par mail, confirmé), puis CHERCHER → TROUVE `39f7:cc02:ede0:9c57`.

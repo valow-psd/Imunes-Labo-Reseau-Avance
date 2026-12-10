@@ -19,7 +19,6 @@ PORT, PORT_PIRATE = 17070, 17170
 os.environ.update(LABO_DONNEES=os.path.join(TMP, "donnees"), LVN_CLES=os.path.join(TMP, "cles"),
                   LVN_ANNUAIRES=os.path.join(TMP, "lvn_annuaires.json"),
                   ANNUAIRE_PUBLIE=os.path.join(TMP, "annuaire_publie.json"),
-                  ANNUAIRE_CONFIG=os.path.join(TMP, "annuaire_config.json"),
                   PIRATE_CIBLE="127.0.0.1")
 os.environ.pop("LVN_ANNUAIRE", None)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "labo"))
@@ -99,7 +98,6 @@ etat = {"version": 1, "annuaires": [{"nom": "annuaire.test.local", "ip": "127.0.
                                      "cle": lvn.publique_texte(cle_annuaire)}]}
 for f in (os.environ["LVN_ANNUAIRES"], os.environ["ANNUAIRE_PUBLIE"]):
     json.dump(etat, open(f, "w"))
-json.dump({"exiger_dns": False}, open(os.environ["ANNUAIRE_CONFIG"], "w"))
 import threading               # noqa: E402
 serveur = annuaire.lancer(cle_annuaire, "127.0.0.1", PORT)
 threading.Thread(target=serveur.serve_forever, daemon=True).start()
@@ -223,22 +221,15 @@ json.dump(etat, open(os.environ["ANNUAIRE_PUBLIE"], "w"))
 r, s = silence(lvn.main, ["chercher", "bob@bob.test"])
 verifie(lvn.charger_annuaires()["version"] == 2 and "mise à jour des annuaires" not in s, "retour à la version 1 refusé (anti-rejeu)")
 
-etape("T12 P4 avec exiger_dns : il faut aussi un TXT de défi dans la zone de bob")
-json.dump({"exiger_dns": True}, open(os.environ["ANNUAIRE_CONFIG"], "w"))
+etape("T12 P4 : bob change de clé (nouvel enregistrement, code par mail)")
 r, s = silence(lvn.main, ["enregistrer", "bob@bob.test", "bob-nouvelle"])
 demande, code = code_recu("bob@bob.test")
-verifie("_lvn-defi" in s, "l'annuaire demande un TXT bob._lvn-defi.bob.test")
 r, s = silence(lvn.main, ["confirmer", "bob@bob.test", demande, code, "bob-nouvelle"])
-verifie(r == 1 and "défi DNS" in s, "code seul (mail intercepté) : refusé")
-r, s = silence(lvn.main, ["enregistrer", "bob@bob.test", "bob-nouvelle"])
-demande, code = code_recu("bob@bob.test")
-ZONE_TXT["bob._lvn-defi.bob.test"] = [demande]
-r, s = silence(lvn.main, ["confirmer", "bob@bob.test", demande, code, "bob-nouvelle"])
-verifie(r == 0, "code + TXT : nouvelle clé de bob enregistrée (changement de clé)")
+verifie(r == 0, "nouvelle clé de bob enregistrée (changement de clé)")
 verifie(lvn.chercher_cle("bob@bob.test") == lvn.publique_texte(lvn.charger_cle("bob-nouvelle")),
         "l'annuaire renvoie désormais la nouvelle clé")
 
-etape("T13 modification d'un fichier de zone (lvn.py zone-txt / zone-valeur)")
+etape("T13 modification d'un fichier de zone (lvn.py zone-txt)")
 zone = os.path.join(TMP, "db.test")
 open(zone, "w").write("@ IN SOA ns. h. ( 7 3600 600 86400 60 )\n")
 lvn.modifier_zone(zone, "bob._lvn", pub_bob)
@@ -247,8 +238,6 @@ z = open(zone).read()
 verifie(" 9 3600" in z and z.count("LVN bob._lvn (début)") == 1, "zone modifiée deux fois, série 7 -> 9, un seul bloc")
 lvn.modifier_zone(zone, "bob._lvn", None)
 verifie("LVN" not in open(zone).read(), "clé retirée")
-r, s = silence(lvn.main, ["zone-valeur", zone, "bob._lvn-defi", "abc"])
-verifie('bob._lvn-defi IN TXT "abc"' in open(zone).read(), "défi DNS publié")
 m, _ = envoyer("annuaire")
 eml = os.path.join(TMP, "x.eml")
 open(eml, "wb").write(outils.en_octets(m))
